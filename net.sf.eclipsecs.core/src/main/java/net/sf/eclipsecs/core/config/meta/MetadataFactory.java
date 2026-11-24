@@ -219,10 +219,12 @@ public final class MetadataFactory {
             .toArray(String[]::new);
         final Set<String> eclipseMetaDataFiles = new HashSet<>();
 
-        try (ScanResult scanResult = new ClassGraph().acceptPackages(rootPackages).scan()) {
+        final ClassGraph classGraph = new ClassGraph().enableClasspath()
+            .acceptPackages(rootPackages);
+        try (ScanResult scanResult = classGraph.scan()) {
             try {
                 scanResult.getResourcesWithLeafName(ECLIPSE_EXTENSION_CONFIG_FILE)
-                    .forEachInputStreamThrowingIOException(
+                    .forEachInputStream(
                         (Resource res, InputStream inputStream) -> {
                             eclipseMetaDataFiles.add(
                                 new String(inputStream.readAllBytes(), StandardCharsets.UTF_8));
