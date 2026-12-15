@@ -20,7 +20,7 @@ public class A {
         </input>
         <result>
 public class A {
-    private int i[] = new int[1];
+    private int i [] = new int[1];
 }
         </result>
     </testcase>
@@ -44,7 +44,79 @@ public class A {
         </input>
         <result>
 public class A {
-    private int i[][], j[][] = new int[1][1];
+    private int i [][], j [][] = new int[1][1];
+}
+        </result>
+    </testcase>
+    <testcase>
+        <input fix-line="1" position="18">
+public class A {
+    private int i @A [], j @A [] = new int[1];
+}
+        </input>
+        <result>
+public class A {
+    private int @A [] i, j = new int[1];
+}
+        </result>
+    </testcase>
+    <testcase>
+        <input fix-line="1" position="23">
+public class A {
+    private int @A [] @B [] i, j = new int[1][1];
+}
+        </input>
+        <result>
+public class A {
+    private int i @A []@B [], j @A []@B [] = new int[1][1];
+}
+        </result>
+    </testcase>
+    <testcase>
+        <input fix-line="1" position="19">
+public class A {
+    private int[] i[] = new int[1][1];
+}
+        </input>
+        <result>
+public class A {
+    private int[][] i = new int[1][1];
+}
+        </result>
+    </testcase>
+    <testcase>
+        <input fix-line="1" position="23">
+public class A {
+    private int @A [] i @B [] = new int[1][1];
+}
+        </input>
+        <result>
+public class A {
+    private int @B [] @A [] i = new int[1][1];
+}
+        </result>
+    </testcase>
+    <testcase>
+        <input fix-line="1" position="23">
+public class A {
+    private int @B [] @A [] i = new int[1][1];
+}
+        </input>
+        <result>
+public class A {
+    private int i @B []@A [] = new int[1][1];
+}
+        </result>
+    </testcase>
+    <testcase>
+        <input fix-line="1" position="19">
+public class A {
+    private int i @B []@A [] = new int[1][1];
+}
+        </input>
+        <result>
+public class A {
+    private int @B [] @A [] i = new int[1][1];
 }
         </result>
     </testcase>

@@ -23,7 +23,35 @@ public class A {
         </input>
         <result>
 public class A {
-    public static void main(String args[]) {
+    public static void main(String args []) {
+    }
+}
+        </result>
+    </testcase>
+    <testcase>
+        <input fix-line="1" position="43">
+public class A {
+    public static void main(String args @A []) {
+    }
+}
+        </input>
+        <result>
+public class A {
+    public static void main(String @A [] args) {
+    }
+}
+        </result>
+    </testcase>
+    <testcase>
+        <input fix-line="1" position="38">
+public class A {
+    public static void main(String @A [] args) {
+    }
+}
+        </input>
+        <result>
+public class A {
+    public static void main(String args @A []) {
     }
 }
         </result>

@@ -27,7 +27,39 @@ public class A {
         <result>
 public class A {
     public static void main(String[] args) {
-        int i[] = new int[1];
+        int i [] = new int[1];
+    }
+}
+        </result>
+    </testcase>
+    <testcase>
+        <input fix-line="2" position="17">
+public class A {
+    public static void main(String[] args) {
+        int i @A [] = new int[1];
+    }
+}
+        </input>
+        <result>
+public class A {
+    public static void main(String[] args) {
+        int @A [] i = new int[1];
+    }
+}
+        </result>
+    </testcase>
+    <testcase>
+        <input fix-line="2" position="15">
+public class A {
+    public static void main(String[] args) {
+        int @A [] i = new int[1];
+    }
+}
+        </input>
+        <result>
+public class A {
+    public static void main(String[] args) {
+        int i @A [] = new int[1];
     }
 }
         </result>

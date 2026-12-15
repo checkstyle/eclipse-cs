@@ -20,12 +20,17 @@
 
 package net.sf.eclipsecs.ui.quickfixes.misc;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
+import java.util.function.Consumer;
 
+import org.eclipse.jdt.core.dom.AST;
 import org.eclipse.jdt.core.dom.ASTNode;
 import org.eclipse.jdt.core.dom.ASTVisitor;
 import org.eclipse.jdt.core.dom.ArrayType;
+import org.eclipse.jdt.core.dom.Dimension;
 import org.eclipse.jdt.core.dom.FieldDeclaration;
 import org.eclipse.jdt.core.dom.SingleVariableDeclaration;
 import org.eclipse.jdt.core.dom.Type;
@@ -92,108 +97,135 @@ public class ArrayTypeStyleQuickfix extends AbstractASTResolution {
 
         @Override
         public boolean visit(VariableDeclarationStatement node) {
-
             if (containsPosition(node, markerStartOffset)) {
-
-                if (isCstyle(node.fragments())) {
-
-                    int dimensions = 0;
-
-                    final List<?> fragments = node.fragments();
-                    for (Object fragment : fragments) {
-                        final VariableDeclaration decl = (VariableDeclaration) fragment;
-                        if (decl.getExtraDimensions() > dimensions) {
-                            dimensions = decl.getExtraDimensions();
-
-                        }
-                        decl.setExtraDimensions(0);
-                    }
-
-                    // wrap current type into ArrayType
-                    final ArrayType arrayType = createArrayType(node.getType(), dimensions);
-                    node.setType(arrayType);
-
-                }
-                else if (isJavaStyle(node.getType())) {
-
-                    final int dimensions = ((ArrayType) node.getType()).getDimensions();
-
-                    final List<?> fragments = node.fragments();
-                    for (Object fragment : fragments) {
-                        final VariableDeclaration decl = (VariableDeclaration) fragment;
-                        decl.setExtraDimensions(dimensions);
-                    }
-
-                    final Type elementType = (Type) ASTNode.copySubtree(node.getAST(),
-                        ((ArrayType) node.getType()).getElementType());
-                    node.setType(elementType);
-                }
+                convertArrayDeclarations(node.getType(), node.fragments(), node::setType);
             }
             return true;
         }
 
         @Override
         public boolean visit(SingleVariableDeclaration node) {
-
             if (containsPosition(node, markerStartOffset)) {
-                if (isCstyle(node)) {
-                    // wrap the existing type into an array type
-                    node.setType(createArrayType(node.getType(), node.getExtraDimensions()));
-                    node.setExtraDimensions(0);
-                }
-                else if (isJavaStyle(node.getType())) {
-
-                    final ArrayType arrayType = (ArrayType) node.getType();
-                    final Type elementType =
-                        (Type) ASTNode.copySubtree(node.getAST(), arrayType.getElementType());
-
-                    node.setType(elementType);
-                    node.setExtraDimensions(arrayType.getDimensions());
-                }
+                convertArrayDeclarations(
+                    node.getType(), Collections.singletonList(node), node::setType);
             }
-
             return true;
         }
 
         @Override
         public boolean visit(FieldDeclaration node) {
-
             if (containsPosition(node, markerStartOffset)) {
-
-                if (isCstyle(node.fragments())) {
-
-                    int dimensions = 0;
-
-                    final List<?> fragments = node.fragments();
-                    for (Object fragment : fragments) {
-                        final VariableDeclaration decl = (VariableDeclaration) fragment;
-                        if (decl.getExtraDimensions() > dimensions) {
-                            dimensions = decl.getExtraDimensions();
-
-                        }
-                        decl.setExtraDimensions(0);
-                    }
-
-                    // wrap current type into ArrayType
-                    final ArrayType arrayType = createArrayType(node.getType(), dimensions);
-                    node.setType(arrayType);
-                }
-                else if (isJavaStyle(node.getType())) {
-
-                    final int dimensions = ((ArrayType) node.getType()).getDimensions();
-
-                    final List<?> fragments = node.fragments();
-                    for (Object fragment : fragments) {
-                        final VariableDeclaration decl = (VariableDeclaration) fragment;
-                        decl.setExtraDimensions(dimensions);
-                    }
-
-                    final Type elementType = (Type) ASTNode.copySubtree(node.getAST(),
-                        ((ArrayType) node.getType()).getElementType());
-                    node.setType(elementType);
-                }
+                convertArrayDeclarations(node.getType(), node.fragments(), node::setType);
             }
             return true;
+        }
+
+        /**
+         * Converts array declarations between C-style extra dimensions on declarators and
+         * Java-style dimensions on the declaration type.
+         *
+         * @param currentType
+         *            the current declaration type
+         * @param fragments
+         *            the variable declarations to update
+         * @param typeSetter
+         *            consumer updating the parent declaration type
+         */
+        private void convertArrayDeclarations(Type currentType, List<?> fragments,
+            Consumer<Type> typeSetter) {
+            if (isCstyle(fragments)) {
+                typeSetter.accept(moveExtraDimensionsToType(currentType, fragments));
+            }
+            else if (isJavaStyle(currentType)) {
+                final ArrayType arrayType = (ArrayType) currentType;
+                moveTypeDimensionsToFragments(arrayType, fragments);
+                final Type elementType =
+                    (Type) ASTNode.copySubtree(currentType.getAST(), arrayType.getElementType());
+                typeSetter.accept(elementType);
+            }
+        }
+
+        /**
+         * Moves extra {@link Dimension} nodes (including annotations) from declarator fragments
+         * to the array type, preserving JLS 10.2 dimension ordering by prepending extra
+         * dimensions ahead of existing type dimensions.
+         *
+         * @param currentType
+         *            the current declaration type
+         * @param fragments
+         *            the declarator fragments
+         * @return the resulting Java-style array type
+         */
+        @SuppressWarnings("unchecked")
+        private ArrayType moveExtraDimensionsToType(Type currentType, List<?> fragments) {
+            final AST ast = currentType.getAST();
+            List<Dimension> extraDims = Collections.emptyList();
+            for (Object fragment : fragments) {
+                final VariableDeclaration decl = (VariableDeclaration) fragment;
+                final List<Dimension> declDims = decl.extraDimensions();
+                if (declDims.size() > extraDims.size()) {
+                    extraDims = copyDimensions(ast, declDims);
+                }
+                declDims.clear();
+            }
+
+            final ArrayType arrayType;
+            if (currentType instanceof ArrayType existingArray) {
+                final Type elementType =
+                    (Type) ASTNode.copySubtree(ast, existingArray.getElementType());
+                arrayType = ast.newArrayType(elementType, 0);
+                arrayType.dimensions().addAll(extraDims);
+                arrayType.dimensions().addAll(
+                    copyDimensions(ast, existingArray.dimensions()));
+            }
+            else {
+                final Type elementType = (Type) ASTNode.copySubtree(ast, currentType);
+                arrayType = ast.newArrayType(elementType, 0);
+                arrayType.dimensions().addAll(extraDims);
+            }
+            return arrayType;
+        }
+
+        /**
+         * Copies {@link Dimension} nodes into fresh AST nodes preserving annotations so AST
+         * rewriting formats leading whitespace cleanly before dimension annotations.
+         *
+         * @param ast
+         *            the target AST
+         * @param dimensions
+         *            the dimensions to copy
+         * @return list of fresh copied dimension nodes
+         */
+        @SuppressWarnings("unchecked")
+        private List<Dimension> copyDimensions(AST ast, List<Dimension> dimensions) {
+            final List<Dimension> copies = new ArrayList<>(dimensions.size());
+            for (Dimension dim : dimensions) {
+                final Dimension copy = ast.newDimension();
+                if (!dim.annotations().isEmpty()) {
+                    copy.annotations().addAll(ASTNode.copySubtrees(ast, dim.annotations()));
+                }
+                copies.add(copy);
+            }
+            return copies;
+        }
+
+        /**
+         * Moves array type {@link Dimension} nodes (including annotations) to each declarator
+         * fragment.
+         *
+         * @param arrayType
+         *            the Java-style array type
+         * @param fragments
+         *            the declarator fragments to receive extra dimensions
+         */
+        @SuppressWarnings("unchecked")
+        private void moveTypeDimensionsToFragments(ArrayType arrayType, List<?> fragments) {
+            final AST ast = arrayType.getAST();
+            final List<Dimension> typeDims = arrayType.dimensions();
+            for (Object fragment : fragments) {
+                final VariableDeclaration decl = (VariableDeclaration) fragment;
+                decl.extraDimensions().addAll(ASTNode.copySubtrees(ast, typeDims));
+            }
         }
 
         /**
@@ -215,7 +247,7 @@ public class ArrayTypeStyleQuickfix extends AbstractASTResolution {
          * @return true if the declaration uses C-style array brackets
          */
         private boolean isCstyle(VariableDeclaration decl) {
-            return decl.getExtraDimensions() > 0;
+            return !decl.extraDimensions().isEmpty();
         }
 
         /**
@@ -237,20 +269,6 @@ public class ArrayTypeStyleQuickfix extends AbstractASTResolution {
                 }
             }
             return isCstyle;
-        }
-
-        /**
-         * Creates a new array type with the given component type and dimensions.
-         *
-         * @param componentType
-         *            the component type of the array
-         * @param dimensions
-         *            the number of array dimensions
-         * @return the created array type
-         */
-        private ArrayType createArrayType(Type componentType, int dimensions) {
-            final Type type = (Type) ASTNode.copySubtree(componentType.getAST(), componentType);
-            return componentType.getAST().newArrayType(type, dimensions);
         }
     }
 
