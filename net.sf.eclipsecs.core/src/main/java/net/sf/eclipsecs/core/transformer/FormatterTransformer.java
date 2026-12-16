@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import io.github.classgraph.ClassGraph;
+import io.github.classgraph.ClassInfo;
 import io.github.classgraph.ScanResult;
 import net.sf.eclipsecs.core.CheckstylePlugin;
 import net.sf.eclipsecs.core.util.CheckstylePluginException;
@@ -115,24 +116,41 @@ public class FormatterTransformer {
      *
      * @return the discovered transformations by their formatter key
      */
-    @SuppressWarnings("unchecked")
     private static Map<String, Class<? extends AbstractFormatterTransformationClass>>
         discoverTransformers() {
         final String formatterKeyAnnotation = FormatterKey.class.getName();
         final ClassLoader loader = CheckstylePlugin.getDefault().getAddonExtensionClassLoader();
-        try (ScanResult scanResult =
-            new ClassGraph().addClassLoader(loader).enableAnnotationInfo().scan()) {
+        final ClassGraph classGraph = new ClassGraph().enableClassLoaders(loader).enableClassInfo()
+            .enableAnnotationInfo();
+        try (ScanResult scanResult = classGraph.scan()) {
             return scanResult.getClassesWithAnnotation(formatterKeyAnnotation).stream()
                 .collect(Collectors.toUnmodifiableMap(
                     classInfo -> {
                         return "org.eclipse.jdt.core.formatter."
-                            + classInfo.getAnnotationInfo(formatterKeyAnnotation)
+                            + classInfo.getAllAnnotationInfo(formatterKeyAnnotation)
                                 .getParameterValues().getValue("value");
                     },
-                    classInfo -> {
-                        return (Class<? extends AbstractFormatterTransformationClass>) classInfo
-                            .loadClass();
-                    }));
+                    classInfo -> loadClass(loader, classInfo)));
+        }
+    }
+
+    /**
+     * Attempts to load the transformation class from the given class info.
+     *
+     * @param loader class loader from which the class must be loaded
+     * @param classInfo additional metadata of the class to load
+     * @return The loaded transformation class
+     * @throws IllegalArgumentException if the class could not be loaded
+     */
+    private static Class<? extends AbstractFormatterTransformationClass> loadClass(ClassLoader
+        loader, ClassInfo classInfo) {
+        final String className = classInfo.getName();
+        try {
+            final Class<?> clazz = Class.forName(className, false, loader);
+            return clazz.asSubclass(AbstractFormatterTransformationClass.class);
+        }
+        catch (ClassNotFoundException exception) {
+            throw new IllegalArgumentException("Could not load class " + className, exception);
         }
     }
 
