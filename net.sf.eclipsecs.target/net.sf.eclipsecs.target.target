@@ -102,7 +102,7 @@
       <repository location="https://download.eclipse.org/releases/2025-03/202503121000/"/>
     </location>
     <location includeMode="slicer" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="true" type="InstallableUnit">
-      <unit id="com.github.sevntu.checkstyle.checks.feature.feature.group" version="1.44.1"/>
+      <unit id="com.github.sevntu.checkstyle.checks.feature.feature.group" version="1.45.0"/>
       <repository location="https://sevntu-checkstyle.github.io/sevntu.checkstyle/update-site/"/>
     </location>
     <location includeDependencyDepth="none" includeDependencyScopes="compile" includeSource="true" missingManifest="generate" type="Maven" label="SnakeYaml">
