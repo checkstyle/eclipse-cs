@@ -89,8 +89,8 @@ public final class ConfigPropertyWidgetBoolean extends AbstractConfigPropertyWid
     public void restorePropertyDefault() {
         final ConfigPropertyMetadata metadata = getConfigProperty().getMetaData();
         final String defaultValue;
-        if (metadata.getOverrideDefault() != null) {
-            defaultValue = metadata.getOverrideDefault();
+        if (metadata.getOverrideDefaultValue() != null) {
+            defaultValue = metadata.getOverrideDefaultValue();
         }
         else {
             defaultValue = metadata.getDefaultValue();

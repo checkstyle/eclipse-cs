@@ -274,7 +274,7 @@ public class GlobalCheckConfigurationWorkingSet implements CheckConfigurationWor
 
         try {
 
-            IPath configPath = CheckstylePlugin.getDefault().getStateLocation();
+            IPath configPath = CheckstylePlugin.getDefaultPlugin().getStateLocation();
             configPath = configPath.append(CheckConfigurationFactory.CHECKSTYLE_CONFIG_FILE);
             final File configFile = configPath.toFile();
 

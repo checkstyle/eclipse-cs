@@ -294,7 +294,7 @@ public class RuleConfigurationEditDialog extends TitleAreaDialog {
 
         // add resize support - for each different module the settings will be
         // stored separately
-        SwtUtil.addResizeSupport(this, CheckstyleUiPlugin.getDefault().getDialogSettings(),
+        SwtUtil.addResizeSupport(this, CheckstyleUiPlugin.getDefaultPlugin().getDialogSettings(),
             RuleConfigurationEditDialog.class.getName() + "#"
                 + rule.getMetaData().identity().internalName());
     }

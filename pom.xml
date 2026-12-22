@@ -194,7 +194,9 @@
                         </goals>
                         <configuration>
                             <configLocation>config/checkstyle-sevntu-checks.xml</configLocation>
-                            <propertyExpansion>project.basedir=${project.basedir}</propertyExpansion>
+                            <propertyExpansion>
+                                checkstyle.sevntu.cache.file=${project.build.directory}/checkstyle-sevntu-cachefile
+                            </propertyExpansion>
                         </configuration>
                     </execution>
                 </executions>

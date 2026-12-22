@@ -28,7 +28,6 @@ import java.util.Objects;
 
 import org.eclipse.core.resources.IProject;
 
-import com.google.common.base.MoreObjects;
 import net.sf.eclipsecs.core.config.CheckConfiguration;
 import net.sf.eclipsecs.core.config.CheckConfigurationWorkingCopy;
 import net.sf.eclipsecs.core.projectconfig.filters.AuditFilter;
@@ -199,10 +198,12 @@ public class DefaultProjectConfiguration implements ProjectConfiguration {
 
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this).add("project", project)
-            .add("localCheckConfigs", localCheckConfigs).add("useSimpleConfig", useSimpleConfig)
-            .add("syncFormatter", syncFormatter).add("fileSets", fileSets).add("filters", filters)
-            .toString();
+        return getClass().getSimpleName() + "{project=" + project
+            + ", localCheckConfigs=" + localCheckConfigs
+            + ", useSimpleConfig=" + useSimpleConfig
+            + ", syncFormatter=" + syncFormatter
+            + ", fileSets=" + fileSets
+            + ", filters=" + filters + "}";
     }
 
 }

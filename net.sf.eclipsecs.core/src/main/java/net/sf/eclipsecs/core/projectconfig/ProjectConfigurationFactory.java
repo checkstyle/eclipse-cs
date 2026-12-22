@@ -207,7 +207,8 @@ public final class ProjectConfigurationFactory {
      *             the configuration document could not be read
      */
     private static ProjectConfiguration getProjectConfiguration(InputStream input,
-        IProject project) throws DocumentException, CheckstylePluginException {
+        IProject project)
+            throws DocumentException, CheckstylePluginException {
 
         final SAXReader reader = new SAXReader();
         final Document document = reader.read(input);
@@ -306,7 +307,8 @@ public final class ProjectConfigurationFactory {
      *             an unexpected exception occurred
      */
     private static List<FileSet> getFileSets(Element root,
-        List<CheckConfiguration> localCheckConfigs) throws CheckstylePluginException {
+        List<CheckConfiguration> localCheckConfigs)
+            throws CheckstylePluginException {
 
         final List<FileSet> fileSets = new ArrayList<>();
 
@@ -343,7 +345,7 @@ public final class ProjectConfigurationFactory {
             for (Element patternEl : patternElements) {
                 final FileMatchPattern pattern =
                     new FileMatchPattern(patternEl.attributeValue(XmlTags.MATCH_PATTERN_TAG));
-                pattern.setIsIncludePattern(
+                pattern.setIncludePattern(
                     Boolean.parseBoolean(patternEl.attributeValue(XmlTags.INCLUDE_PATTERN_TAG)));
                 patterns.add(pattern);
             }

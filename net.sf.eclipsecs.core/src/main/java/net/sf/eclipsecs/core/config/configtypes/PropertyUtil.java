@@ -125,7 +125,8 @@ public final class PropertyUtil {
      *             http://cvs.apache.org/viewcvs/jakarta-ant/src/main/org/apache/tools/ant/ProjectHelper.java
      */
     private static void parsePropertyString(String aValue, List<String> aFragments,
-        List<String> aPropertyRefs) throws CheckstyleException {
+        List<String> aPropertyRefs)
+            throws CheckstyleException {
 
         int prev = 0;
         int pos;

@@ -211,7 +211,7 @@ public class ProjectConfigurationEditor implements CheckConfigurationEditor {
             }
 
             final CheckConfigurationWorkingSet workingSet =
-                checkConfigDialog.getCheckConfigurationWorkingSet();
+                checkConfigDialog.getWorkingSet();
             final IPath tmp = IPath.fromOSString(location);
             final boolean isFirstPartProject =
                 ResourcesPlugin.getWorkspace().getRoot().getProject(tmp.segment(0)).exists();

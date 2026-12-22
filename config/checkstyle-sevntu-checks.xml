@@ -7,9 +7,11 @@
 <module name="Checker">
   <!-- All checks are from https://github.com/sevntu-checkstyle/sevntu.checkstyle project -->
 
+  <property name="cacheFile" value="${checkstyle.sevntu.cache.file}"/>
+
   <!-- Filters -->
   <module name="SuppressionFilter">
-    <property name="file" value="config/sevntu_suppressions.xml"/>
+    <property name="file" value="config/sevntu-suppressions.xml"/>
   </module>
 
   <module name="TreeWalker">
@@ -41,7 +43,7 @@
                      java.util.Vector, java.util.Stack,com.google.collect.Iterables,
                      com.google.common.primitives.Ints,com.google.common.base.String,
                      com.google.common.base.Function,com.google.common.base.Supplier,
-                     com.google.common.base.Charsets,
+                     com.google.common.base.Charsets,com.google.common.base.MoreObjects,
                      com.google.common.base.Optional,com.google.common.base.Equivalence,
                      com.google.common.base.Preconditions,com.google.common.base.Predicate,
                      com.google.common.io.CharSource,com.google.common.annotations.Beta,
@@ -75,6 +77,8 @@
       <property name="proposeEntrySetUsage" value="true"/>
     </module>
 
+    <!-- Might cause problems related to issue:
+    https://github.com/sevntu-checkstyle/sevntu.checkstyle/issues/352 -->
     <module name="AvoidConstantAsFirstOperandInConditionCheck">
       <property name="targetConstantTypes"
                value="LITERAL_NULL,LITERAL_TRUE,LITERAL_FALSE,
@@ -110,7 +114,7 @@
                     com\.google\.collect\.Iterables|com\.google\.common\.annotations\.Beta|
                     com\.google\.common\.base\.Predicate|com\.google\.common\.base\.String|
                     com\.google\.common\.base\.Function|com\.google\.common\.base\.Supplier|
-                    com\.google\.common\.base\.Charsets|
+                    com\.google\.common\.base\.Charsets|com\.google\.common\.base\.MoreObjects|
                     com\.google\.common\.base\.Equivalence|com\.google\.common\.base\.Preconditions|
                     com\.google\.common\.base\.Optional|com\.google\.common\.io\.CharSource|
                     com\.google\.common\.primitives.*|com\.google\.common\.collect\.Sets|
@@ -140,11 +144,7 @@
     <module name="MultipleStringLiteralsExtended">
       <property name="highlightAllDuplicates" value="true"/>
     </module>
-    <module name="SimpleAccessorNameNotation">
-      <!-- This check fails on all kinds of totally valid setter names.
-      Also its documentation is absolutely not understandable, therefore anybody running into this issue is doomed to not be able to continue. -->
-      <property name="severity" value="ignore"/>
-    </module>
+    <module name="SimpleAccessorNameNotation"/>
     <module name="ForbidWildcardAsReturnType"/>
     <module name="CustomDeclarationOrder">
       <property name="customDeclarationOrder"
@@ -179,13 +179,7 @@
                    ### InnerInterface(.*)
                    ### InnerClass(.*)"/>
     </module>
-    <module name="LogicConditionNeedOptimizationCheck">
-      <!-- This rule is wrong. You cannot optimize "return executeEmergencyBrake() && someCondition"
-      to "return someCondition && executeEmergencyBrake()". The short circuit evaluation of boolean
-      expressions will lead to the method not being called, even if it has a wanted side effect
-      (something that changes global state). -->
-      <property name="severity" value="ignore"/>
-    </module>
+    <module name="LogicConditionNeedOptimizationCheck"/>
     <module name="AvoidConditionInversionCheck"/>
     <module name="SingleBreakOrContinueCheck"/>
     <module name="NumericLiteralNeedsUnderscoreCheck"/>

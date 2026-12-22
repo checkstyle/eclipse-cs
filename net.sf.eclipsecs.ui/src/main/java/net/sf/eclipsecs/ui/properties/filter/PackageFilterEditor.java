@@ -96,7 +96,7 @@ public class PackageFilterEditor implements FilterEditor {
         if (Window.OK == retCode) {
             this.filterData = this.getFilterDataFromDialog();
 
-            if (!dialog.isRecursivelyExcludeSubTree()) {
+            if (!dialog.isRecursivelyExcludeSubPackages()) {
                 filterData.add(PackageFilter.RECURSE_OFF_MARKER);
             }
         }
@@ -164,7 +164,7 @@ public class PackageFilterEditor implements FilterEditor {
 
             this.dialog.setInitialSelections(selectedElements.toArray());
             this.dialog.setExpandedElements(expandedElements.toArray());
-            this.dialog.setRecursivelyExcludeSubTree(recurse);
+            this.dialog.setRecursivelyExcludeSubPackages(recurse);
         }
     }
 
@@ -353,12 +353,11 @@ public class PackageFilterEditor implements FilterEditor {
         /**
          * Sets if subtree should be recursively excluded. Default is true.
          *
-         * @param recursivelyExcludeSubTree
+         * @param recursivelyExcludeSubPackages
          *            the recursive checking state
          */
-        public void setRecursivelyExcludeSubTree(boolean recursivelyExcludeSubTree) {
-
-            recursivelyExcludeSubPackages = recursivelyExcludeSubTree;
+        public void setRecursivelyExcludeSubPackages(boolean recursivelyExcludeSubPackages) {
+            this.recursivelyExcludeSubPackages = recursivelyExcludeSubPackages;
         }
 
         /**
@@ -366,7 +365,7 @@ public class PackageFilterEditor implements FilterEditor {
          *
          * @return {@code true} if subtrees should be excluded
          */
-        protected boolean isRecursivelyExcludeSubTree() {
+        protected boolean isRecursivelyExcludeSubPackages() {
             return recursivelyExcludeSubPackages;
         }
 
@@ -378,10 +377,10 @@ public class PackageFilterEditor implements FilterEditor {
             viewer.addCheckStateListener(event -> {
                 final IContainer element = (IContainer) event.getElement();
 
-                if (isRecursivelyExcludeSubTree() && !isGrayed(element)) {
+                if (isRecursivelyExcludeSubPackages() && !isGrayed(element)) {
                     setSubElementsGrayedChecked(element, event.getChecked());
                 }
-                else if (isRecursivelyExcludeSubTree() && isGrayed(element)) {
+                else if (isRecursivelyExcludeSubPackages() && isGrayed(element)) {
                     viewer.setGrayChecked(element, true);
                 }
             });
@@ -452,7 +451,7 @@ public class PackageFilterEditor implements FilterEditor {
          */
         private void adaptRecurseBehaviour() {
 
-            if (isRecursivelyExcludeSubTree()) {
+            if (isRecursivelyExcludeSubPackages()) {
 
                 final Object[] checked = viewer.getCheckedElements();
                 for (Object element : checked) {

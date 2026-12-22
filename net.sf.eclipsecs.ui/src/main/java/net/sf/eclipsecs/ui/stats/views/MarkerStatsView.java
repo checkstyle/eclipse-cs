@@ -242,7 +242,7 @@ public class MarkerStatsView extends AbstractStatsView {
                     NLS.bind(Messages.MarkerStatsView_lblOverviewMessage, new Object[] {
                         Integer.valueOf(stats.getMarkerCount()),
                         Integer.valueOf(stats.getMarkerStats().size()),
-                        Integer.valueOf(stats.getMarkerCountAll()),
+                        Integer.valueOf(stats.getWorkspaceMarkerCount()),
                     });
                 descLabel.setText(text);
             }

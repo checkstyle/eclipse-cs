@@ -85,8 +85,8 @@ public class ConfigProperty implements Comparable<ConfigProperty> {
      */
     private static String determineInitialValue(ConfigPropertyMetadata metaData) {
         final String value;
-        if (metaData.getOverrideDefault() != null) {
-            value = metaData.getOverrideDefault();
+        if (metaData.getOverrideDefaultValue() != null) {
+            value = metaData.getOverrideDefaultValue();
         }
         else {
             value = metaData.getDefaultValue();

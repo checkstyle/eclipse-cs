@@ -75,7 +75,8 @@ public final class XmlProfileWriter {
     }
 
     public static InputStream writeFormatterProfileToStream(String name,
-        Map<String, String> settings) throws TransformerException, ParserConfigurationException {
+        Map<String, String> settings)
+            throws TransformerException, ParserConfigurationException {
         return writeProfileToStream(name, FORMATTER_PROFILE_VERSION, FORMATTER_PROFILE_KIND,
             settings);
     }

@@ -159,7 +159,7 @@ public class ConfigureProjectFromBluePrintAction implements IObjectActionDelegat
 
                     // clear local configurations
                     final CheckConfigurationWorkingSet checkConfigsWorkingSet =
-                        workingCopy.getLocalCheckConfigWorkingSet();
+                        workingCopy.getLocalConfigWorkingSet();
 
                     for (CheckConfiguration localConfig : workingCopy
                         .getLocalCheckConfigurations()) {

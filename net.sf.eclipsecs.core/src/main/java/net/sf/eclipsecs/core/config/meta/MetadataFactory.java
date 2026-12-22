@@ -125,8 +125,8 @@ public final class MetadataFactory {
         String parent = null;
         try {
 
-            final Class<?> checkClass = CheckstylePlugin.getDefault().getAddonExtensionClassLoader()
-                .loadClass(module.getName());
+            final Class<?> checkClass = CheckstylePlugin.getDefaultPlugin()
+                .getAddonExtensionClassLoader().loadClass(module.getName());
 
             final Object moduleInstance = checkClass.getDeclaredConstructor().newInstance();
 
@@ -372,7 +372,7 @@ public final class MetadataFactory {
      */
     private static void doInitialization() throws CheckstylePluginException {
         final ClassLoader classLoader =
-            CheckstylePlugin.getDefault().getAddonExtensionClassLoader();
+            CheckstylePlugin.getDefaultPlugin().getAddonExtensionClassLoader();
         final Collection<String> potentialMetadataFiles = getAllPotentialMetadataFiles(classLoader);
 
         loadThirdPartyModuleExtensionMetadata();
@@ -503,7 +503,8 @@ public final class MetadataFactory {
      *             the metadata document could not be read
      */
     private static void parseMetadata(InputStream metadataStream, ResourceBundle metadataBundle,
-        String groupId) throws DocumentException, CheckstylePluginException {
+        String groupId)
+            throws DocumentException, CheckstylePluginException {
         final Collection<RuleGroupMetadata> groups = MetadataXmlReader.parseMetadata(metadataStream,
             metadataBundle, groupId);
         groups.forEach(
@@ -536,7 +537,8 @@ public final class MetadataFactory {
 
         @Override
         public ResourceBundle newBundle(String aBaseName, Locale aLocale, String aFormat,
-            ClassLoader aLoader, boolean aReload) throws IOException {
+            ClassLoader aLoader, boolean aReload)
+                throws IOException {
             // The below is a copy of the default implementation.
             final String bundleName = toBundleName(aBaseName, aLocale);
             final String resourceName = toResourceName(bundleName, "properties");

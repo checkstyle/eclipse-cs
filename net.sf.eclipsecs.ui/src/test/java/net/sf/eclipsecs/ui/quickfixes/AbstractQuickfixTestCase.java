@@ -48,7 +48,8 @@ import org.w3c.dom.NodeList;
 public abstract class AbstractQuickfixTestCase {
 
     protected final void testQuickfix(final String testDataXml,
-        final AbstractASTResolution quickfix) throws Exception {
+        final AbstractASTResolution quickfix)
+            throws Exception {
         try (InputStream stream = getClass().getResourceAsStream(testDataXml)) {
             assertThat(stream).withFailMessage(() -> {
                 return "Cannot find resource " + testDataXml

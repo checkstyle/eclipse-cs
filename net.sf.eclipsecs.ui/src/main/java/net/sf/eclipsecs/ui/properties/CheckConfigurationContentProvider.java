@@ -55,11 +55,11 @@ public final class CheckConfigurationContentProvider implements IStructuredConte
 
         if (inputElement instanceof ProjectConfigurationWorkingCopy) {
             final CheckConfiguration[] localConfigs =
-                ((ProjectConfigurationWorkingCopy) inputElement).getLocalCheckConfigWorkingSet()
+                ((ProjectConfigurationWorkingCopy) inputElement).getLocalConfigWorkingSet()
                     .getWorkingCopies();
 
             final CheckConfiguration[] globalConfigs =
-                ((ProjectConfigurationWorkingCopy) inputElement).getGlobalCheckConfigWorkingSet()
+                ((ProjectConfigurationWorkingCopy) inputElement).getGlobalConfigWorkingSet()
                     .getWorkingCopies();
 
             configurations.addAll(Arrays.asList(localConfigs));

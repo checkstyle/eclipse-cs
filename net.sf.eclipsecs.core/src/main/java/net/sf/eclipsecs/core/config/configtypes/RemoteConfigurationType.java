@@ -91,7 +91,8 @@ public class RemoteConfigurationType extends AbstractConfigurationType {
 
     @Override
     public CheckstyleConfigurationFile getCheckstyleConfiguration(
-        CheckConfiguration checkConfiguration) throws CheckstylePluginException {
+        CheckConfiguration checkConfiguration)
+            throws CheckstylePluginException {
 
         final boolean useCacheFile =
             Boolean.parseBoolean(checkConfiguration.getAdditionalData().get(KEY_CACHE_CONFIG));
@@ -222,7 +223,7 @@ public class RemoteConfigurationType extends AbstractConfigurationType {
             final String cacheFileLocation =
                 checkConfiguration.getAdditionalData().get(KEY_CACHE_FILE_LOCATION);
 
-            IPath cacheFilePath = CheckstylePlugin.getDefault().getStateLocation();
+            IPath cacheFilePath = CheckstylePlugin.getDefaultPlugin().getStateLocation();
             cacheFilePath = cacheFilePath.append(cacheFileLocation);
             final File cacheFile = cacheFilePath.toFile();
             cacheFile.delete();
@@ -242,7 +243,7 @@ public class RemoteConfigurationType extends AbstractConfigurationType {
         final String cacheFileLocation =
             checkConfig.getAdditionalData().get(KEY_CACHE_FILE_LOCATION);
 
-        IPath cacheFilePath = CheckstylePlugin.getDefault().getStateLocation();
+        IPath cacheFilePath = CheckstylePlugin.getDefaultPlugin().getStateLocation();
         cacheFilePath = cacheFilePath.append(cacheFileLocation);
         final File cacheFile = cacheFilePath.toFile();
 
@@ -269,7 +270,7 @@ public class RemoteConfigurationType extends AbstractConfigurationType {
         // bug 1748626
         if (cacheFileLocation != null) {
             try {
-                IPath cacheFilePath = CheckstylePlugin.getDefault().getStateLocation();
+                IPath cacheFilePath = CheckstylePlugin.getDefaultPlugin().getStateLocation();
                 cacheFilePath = cacheFilePath.append(cacheFileLocation);
                 final File cacheFile = cacheFilePath.toFile();
 
@@ -303,7 +304,7 @@ public class RemoteConfigurationType extends AbstractConfigurationType {
         final String cacheFileLocation =
             checkConfig.getAdditionalData().get(KEY_CACHE_FILE_LOCATION);
 
-        IPath cacheFilePath = CheckstylePlugin.getDefault().getStateLocation();
+        IPath cacheFilePath = CheckstylePlugin.getDefaultPlugin().getStateLocation();
         cacheFilePath = cacheFilePath.append(cacheFileLocation);
         final File cacheFile = cacheFilePath.toFile();
 
@@ -321,7 +322,7 @@ public class RemoteConfigurationType extends AbstractConfigurationType {
             final String propsCacheFileLocation =
                 checkConfig.getAdditionalData().get(KEY_CACHE_PROPS_FILE_LOCATION);
 
-            IPath propsCacheFilePath = CheckstylePlugin.getDefault().getStateLocation();
+            IPath propsCacheFilePath = CheckstylePlugin.getDefaultPlugin().getStateLocation();
             propsCacheFilePath = propsCacheFilePath.append(propsCacheFileLocation);
             final File propsCacheFile = propsCacheFilePath.toFile();
 

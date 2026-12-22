@@ -120,7 +120,8 @@ public abstract class AbstractConfigurationType implements ConfigurationType {
 
     @Override
     public CheckstyleConfigurationFile getCheckstyleConfiguration(
-        CheckConfiguration checkConfiguration) throws CheckstylePluginException {
+        CheckConfiguration checkConfiguration)
+            throws CheckstylePluginException {
 
         final CheckstyleConfigurationFile data = new CheckstyleConfigurationFile();
 
@@ -214,7 +215,8 @@ public abstract class AbstractConfigurationType implements ConfigurationType {
      *             if configuration file URL cannot be resolved
      */
     protected PropertyResolver getPropertyResolver(CheckConfiguration config,
-        CheckstyleConfigurationFile configFile) throws IOException, URISyntaxException {
+        CheckstyleConfigurationFile configFile)
+            throws IOException, URISyntaxException {
         return PropertyResolverFactory.getPropertyResolver(config, configFile);
     }
 

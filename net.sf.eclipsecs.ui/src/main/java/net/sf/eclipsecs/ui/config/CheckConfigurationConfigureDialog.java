@@ -134,7 +134,7 @@ public class CheckConfigurationConfigureDialog extends TitleAreaDialog {
     public void create() {
         super.create();
 
-        SwtUtil.addResizeSupport(this, CheckstyleUiPlugin.getDefault().getDialogSettings(),
+        SwtUtil.addResizeSupport(this, CheckstyleUiPlugin.getDefaultPlugin().getDialogSettings(),
             CheckConfigurationConfigureDialog.class.getName());
     }
 
@@ -150,7 +150,7 @@ public class CheckConfigurationConfigureDialog extends TitleAreaDialog {
         try {
             // only write the modules back if the config is configurable
             // and was actually changed
-            if (configuration.isConfigurable() && isDirty) {
+            if (isDirty && configuration.isConfigurable()) {
                 configuration.setModules(modules);
             }
         }

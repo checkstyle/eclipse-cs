@@ -56,7 +56,7 @@ import net.sf.eclipsecs.core.util.CheckstylePluginException;
 public final class CheckConfigurationWorkingCopy extends AbstractCheckConfiguration {
 
     /** The source check configuration of the working copy. */
-    private final CheckConfiguration checkConfiguration;
+    private final CheckConfiguration sourceCheckConfiguration;
 
     /** The working set this working copy belongs to. */
     private final CheckConfigurationWorkingSet workingSet;
@@ -86,7 +86,7 @@ public final class CheckConfigurationWorkingCopy extends AbstractCheckConfigurat
      *            the working copy to copy
      */
     public CheckConfigurationWorkingCopy(CheckConfigurationWorkingCopy other) {
-        checkConfiguration = other.checkConfiguration;
+        sourceCheckConfiguration = other.sourceCheckConfiguration;
         workingSet = other.workingSet;
         editedName = other.editedName;
         editedLocation = other.editedLocation;
@@ -109,7 +109,7 @@ public final class CheckConfigurationWorkingCopy extends AbstractCheckConfigurat
      */
     public CheckConfigurationWorkingCopy(CheckConfiguration checkConfigToEdit,
         CheckConfigurationWorkingSet workingSet) {
-        checkConfiguration = checkConfigToEdit;
+        sourceCheckConfiguration = checkConfigToEdit;
         this.workingSet = workingSet;
 
         additionalData.putAll(checkConfigToEdit.getAdditionalData());
@@ -134,7 +134,7 @@ public final class CheckConfigurationWorkingCopy extends AbstractCheckConfigurat
         CheckConfigurationWorkingSet workingSet, boolean global) {
 
         this.workingSet = workingSet;
-        checkConfiguration =
+        sourceCheckConfiguration =
             new DefaultCheckConfiguration(null, null, null, configType, global, null, null);
     }
 
@@ -144,7 +144,7 @@ public final class CheckConfigurationWorkingCopy extends AbstractCheckConfigurat
      * @return the source check configuration
      */
     public CheckConfiguration getSourceCheckConfiguration() {
-        return checkConfiguration;
+        return sourceCheckConfiguration;
     }
 
     /**
@@ -228,7 +228,7 @@ public final class CheckConfigurationWorkingCopy extends AbstractCheckConfigurat
      *         configuration
      */
     public boolean isDirty() {
-        return !this.equals(checkConfiguration);
+        return !this.equals(sourceCheckConfiguration);
     }
 
     /**
@@ -239,10 +239,11 @@ public final class CheckConfigurationWorkingCopy extends AbstractCheckConfigurat
      */
     public boolean hasConfigurationChanged() {
         return hasConfigChanged
-            || !(Objects.equals(getLocation(), checkConfiguration.getLocation())
+            || !(Objects.equals(getLocation(), sourceCheckConfiguration.getLocation())
                 && Objects.equals(getResolvableProperties(),
-                    checkConfiguration.getResolvableProperties())
-                && Objects.equals(getAdditionalData(), checkConfiguration.getAdditionalData()));
+                    sourceCheckConfiguration.getResolvableProperties())
+                && Objects.equals(getAdditionalData(),
+                    sourceCheckConfiguration.getAdditionalData()));
     }
 
     /**
@@ -389,7 +390,7 @@ public final class CheckConfigurationWorkingCopy extends AbstractCheckConfigurat
 
     @Override
     public boolean isGlobal() {
-        return checkConfiguration.isGlobal();
+        return sourceCheckConfiguration.isGlobal();
     }
 
     @Override

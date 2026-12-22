@@ -110,7 +110,7 @@ public final class CheckstylePropertyApplyOperation {
                             shell, Messages.CheckstylePropertyPage_titleRebuild,
                             Messages.CheckstylePropertyPage_msgRebuild,
                             Messages.CheckstylePropertyPage_nagRebuild, false,
-                            CheckstyleUiPlugin.getDefault().getPreferenceStore(),
+                            CheckstyleUiPlugin.getDefaultPlugin().getPreferenceStore(),
                             CheckstyleUiPluginPrefs.PREF_ASK_BEFORE_REBUILD);
 
                         doRebuild = dialog.getReturnCode() == IDialogConstants.YES_ID;

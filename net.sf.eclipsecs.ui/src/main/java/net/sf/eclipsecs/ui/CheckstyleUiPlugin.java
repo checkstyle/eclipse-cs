@@ -44,13 +44,13 @@ public class CheckstyleUiPlugin extends AbstractUIPlugin {
     public static final String PLUGIN_ID = "net.sf.eclipsecs.ui";
 
     /** The shared instance. */
-    private static CheckstyleUiPlugin plugin;
+    private static CheckstyleUiPlugin defaultPlugin;
 
     /**
      * The constructor.
      */
     public CheckstyleUiPlugin() {
-        plugin = this;
+        defaultPlugin = this;
     }
 
     @Override
@@ -65,8 +65,8 @@ public class CheckstyleUiPlugin extends AbstractUIPlugin {
      *
      * @return The shared plug-in instance.
      */
-    public static CheckstyleUiPlugin getDefault() {
-        return plugin;
+    public static CheckstyleUiPlugin getDefaultPlugin() {
+        return defaultPlugin;
     }
 
     /**

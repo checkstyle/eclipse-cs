@@ -120,7 +120,7 @@ public class ResolvablePropertyEditDialog extends TitleAreaDialog {
     @Override
     public void create() {
         super.create();
-        SwtUtil.addResizeSupport(this, CheckstyleUiPlugin.getDefault().getDialogSettings(),
+        SwtUtil.addResizeSupport(this, CheckstyleUiPlugin.getDefaultPlugin().getDialogSettings(),
             ResolvablePropertyEditDialog.class.getName());
     }
 
@@ -163,8 +163,8 @@ public class ResolvablePropertyEditDialog extends TitleAreaDialog {
         final SubjectControlContentAssistant contentAssistant =
             new SubjectControlContentAssistant();
 
-        contentAssistant
-            .setRestoreCompletionProposalSize(CheckstyleUiPlugin.getDefault().getDialogSettings());
+        contentAssistant.setRestoreCompletionProposalSize(
+            CheckstyleUiPlugin.getDefaultPlugin().getDialogSettings());
 
         final IContentAssistProcessor processor = new PropertiesContentAssistProcessor();
         contentAssistant.setContentAssistProcessor(processor, IDocument.DEFAULT_CONTENT_TYPE);

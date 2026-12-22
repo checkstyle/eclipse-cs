@@ -241,7 +241,7 @@ public abstract class AbstractStatsView extends ViewPart {
         final String concreteViewId = getViewId();
 
         final IDialogSettings workbenchSettings =
-            CheckstyleUiPlugin.getDefault().getDialogSettings();
+            CheckstyleUiPlugin.getDefaultPlugin().getDialogSettings();
         IDialogSettings settings = workbenchSettings.getSection(concreteViewId);
 
         if (settings == null) {
@@ -286,9 +286,9 @@ public abstract class AbstractStatsView extends ViewPart {
      */
     private boolean updateNeeded(IResource[] oldResources, IResource[] newResources) {
         boolean updateNeeded = false;
-        if (filter.enabled() && filter.onResource() != CheckstyleMarkerFilter.ON_ANY_RESOURCE
-            && filter.onResource() != CheckstyleMarkerFilter.ON_WORKING_SET
-            && newResources.length > 0) {
+        if (newResources.length > 0 && filter.enabled()
+            && filter.onResource() != CheckstyleMarkerFilter.ON_ANY_RESOURCE
+            && filter.onResource() != CheckstyleMarkerFilter.ON_WORKING_SET) {
             if (oldResources == null || oldResources.length == 0) {
                 updateNeeded = true;
             }

@@ -141,8 +141,8 @@ public final class ConfigPropertyWidgetRegex extends AbstractConfigPropertyWidge
     public void restorePropertyDefault() {
         final ConfigPropertyMetadata metadata = getConfigProperty().getMetaData();
         String defaultValue = metadata.getDefaultValue();
-        if (metadata.getOverrideDefault() != null) {
-            defaultValue = metadata.getOverrideDefault();
+        if (metadata.getOverrideDefaultValue() != null) {
+            defaultValue = metadata.getOverrideDefaultValue();
         }
         if (defaultValue == null) {
             defaultValue = "";

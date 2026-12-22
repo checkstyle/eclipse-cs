@@ -80,7 +80,7 @@ public final class FileMatchPatternTable extends Composite {
         });
         patternViewer.addCheckStateListener(event -> {
             if (event.getElement() instanceof FileMatchPattern pattern) {
-                pattern.setIsIncludePattern(event.getChecked());
+                pattern.setIncludePattern(event.getChecked());
                 patternViewer.refresh();
                 callbacks.updateMatchView().run();
             }

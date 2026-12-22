@@ -40,7 +40,7 @@ public class RuleGroupMetadata {
     private String description;
 
     /** Determines if the group is hidden. */
-    private boolean isHidden;
+    private boolean hidden;
 
     /** The priority of the group. */
     private int priority;
@@ -67,7 +67,7 @@ public class RuleGroupMetadata {
         this.groupId = groupId;
         this.groupName = groupName;
         this.description = groupDesc;
-        this.isHidden = hidden;
+        this.hidden = hidden;
         this.priority = priority;
     }
 
@@ -95,7 +95,7 @@ public class RuleGroupMetadata {
      * @return {@code true} if the module is hidden
      */
     public boolean isHidden() {
-        return isHidden;
+        return hidden;
     }
 
     /**

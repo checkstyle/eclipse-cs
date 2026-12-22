@@ -247,7 +247,8 @@ public final class MetadataXmlReader {
      *             an unexpected exception occurred
      */
     private static List<ConfigPropertyMetadata> processProperties(Element moduleElement,
-        ResourceBundle metadataBundle) throws CheckstylePluginException {
+        ResourceBundle metadataBundle)
+            throws CheckstylePluginException {
         final List<ConfigPropertyMetadata> properties = new ArrayList<>();
 
         final List<Element> propertyElements =
@@ -285,7 +286,7 @@ public final class MetadataXmlReader {
                 if (optionProvider != null) {
 
                     try {
-                        final Class<?> providerClass = CheckstylePlugin.getDefault()
+                        final Class<?> providerClass = CheckstylePlugin.getDefaultPlugin()
                             .getAddonExtensionClassLoader().loadClass(optionProvider);
 
                         if (OptionProvider.class.isAssignableFrom(providerClass)) {

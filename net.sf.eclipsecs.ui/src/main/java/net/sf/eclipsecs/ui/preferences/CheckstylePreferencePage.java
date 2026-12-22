@@ -69,7 +69,7 @@ public class CheckstylePreferencePage extends PreferencePage implements IWorkben
      * Constructor.
      */
     public CheckstylePreferencePage() {
-        setPreferenceStore(CheckstyleUiPlugin.getDefault().getPreferenceStore());
+        setPreferenceStore(CheckstyleUiPlugin.getDefaultPlugin().getPreferenceStore());
 
         workingSet = CheckConfigurationFactory.newWorkingSet();
         noDefaultAndApplyButton();
@@ -197,7 +197,7 @@ public class CheckstylePreferencePage extends PreferencePage implements IWorkben
                             Messages.CheckstylePreferencePage_titleRebuild,
                             Messages.CheckstylePreferencePage_msgRebuild,
                             Messages.CheckstylePreferencePage_nagRebuild, false,
-                            CheckstyleUiPlugin.getDefault().getPreferenceStore(),
+                            CheckstyleUiPlugin.getDefaultPlugin().getPreferenceStore(),
                             CheckstyleUiPluginPrefs.PREF_ASK_BEFORE_REBUILD);
 
                     rebuild = dialog.getReturnCode() == IDialogConstants.YES_ID;

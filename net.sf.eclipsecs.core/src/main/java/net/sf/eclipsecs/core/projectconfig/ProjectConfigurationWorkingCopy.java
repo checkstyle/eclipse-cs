@@ -127,7 +127,7 @@ public class ProjectConfigurationWorkingCopy implements ProjectConfiguration {
      *
      * @return the local configurations working set
      */
-    public CheckConfigurationWorkingSet getLocalCheckConfigWorkingSet() {
+    public CheckConfigurationWorkingSet getLocalConfigWorkingSet() {
         return localConfigWorkingSet;
     }
 
@@ -136,7 +136,7 @@ public class ProjectConfigurationWorkingCopy implements ProjectConfiguration {
      *
      * @return the local configurations working set
      */
-    public CheckConfigurationWorkingSet getGlobalCheckConfigWorkingSet() {
+    public CheckConfigurationWorkingSet getGlobalConfigWorkingSet() {
         return globalConfigWorkingSet;
     }
 
@@ -345,7 +345,7 @@ public class ProjectConfigurationWorkingCopy implements ProjectConfiguration {
                 file.refreshLocal(IResource.DEPTH_INFINITE, null);
             }
 
-            config.getLocalCheckConfigWorkingSet().store();
+            config.getLocalConfigWorkingSet().store();
         }
         catch (CheckstylePluginException | IOException | CoreException exception) {
             CheckstylePluginException.rethrow(exception,
@@ -375,7 +375,7 @@ public class ProjectConfigurationWorkingCopy implements ProjectConfiguration {
         root.addAttribute(XmlTags.SYNC_FORMATTER_TAG, Boolean.toString(config.isSyncFormatter()));
 
         final CheckConfiguration[] workingCopies =
-            config.getLocalCheckConfigWorkingSet().getWorkingCopies();
+            config.getLocalConfigWorkingSet().getWorkingCopies();
         for (CheckConfiguration workingCopy : workingCopies) {
             writeLocalConfiguration(workingCopy, root);
         }

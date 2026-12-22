@@ -80,7 +80,8 @@ public final class ConfigurationWriter {
      *             error writing the checkstyle configuration
      */
     public static void write(OutputStream out, List<Module> modules,
-        CheckConfiguration checkConfig) throws CheckstylePluginException {
+        CheckConfiguration checkConfig)
+            throws CheckstylePluginException {
 
         try {
             // pass the configured modules through the save filters

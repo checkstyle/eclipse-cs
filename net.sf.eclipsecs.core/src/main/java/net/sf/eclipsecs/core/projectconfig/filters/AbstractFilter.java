@@ -24,8 +24,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-import com.google.common.base.MoreObjects;
-
 /**
  * Base implementation of a filter.
  *
@@ -161,9 +159,11 @@ public abstract class AbstractFilter implements AuditFilter {
 
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this).add("filterName", filterName)
-            .add("internalName", internalName).add("filterDescription", filterDescription)
-            .add("selected", selected).add("readonly", readonly).toString();
+        return getClass().getSimpleName() + "{filterName=" + filterName
+            + ", internalName=" + internalName
+            + ", filterDescription=" + filterDescription
+            + ", selected=" + selected
+            + ", readonly=" + readonly + "}";
     }
 
 }
