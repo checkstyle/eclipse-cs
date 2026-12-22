@@ -191,14 +191,15 @@ public final class CheckConfigurationFactory {
             targetLocationFile.mkdirs();
 
             final Path sourcePath =
-                CheckstylePlugin.getDefault().getStateLocation().toFile().toPath();
+                CheckstylePlugin.getDefaultPlugin().getStateLocation().toFile().toPath();
             final Path targetPath = targetLocationFile.toPath();
 
             // copy the entire directory contents
             Files.walkFileTree(sourcePath, new SimpleFileVisitor<Path>() {
                 @Override
                 public FileVisitResult preVisitDirectory(final Path dir,
-                    final BasicFileAttributes attrs) throws IOException {
+                    final BasicFileAttributes attrs)
+                        throws IOException {
                     Files.createDirectories(targetPath.resolve(sourcePath.relativize(dir)));
                     return FileVisitResult.CONTINUE;
                 }
@@ -225,7 +226,7 @@ public final class CheckConfigurationFactory {
      */
     private static IPath getTargetStateLocation(IPath newWorkspaceRoot) {
         final IPath currentWorkspaceRoot = Platform.getLocation();
-        IPath currentStateLocation = CheckstylePlugin.getDefault().getStateLocation();
+        IPath currentStateLocation = CheckstylePlugin.getDefaultPlugin().getStateLocation();
 
         IPath targetStateLocation = null;
         if (currentStateLocation != null) {
@@ -293,7 +294,7 @@ public final class CheckConfigurationFactory {
      * @return the internal configuration file
      */
     private static File getInternalConfigurationFile() {
-        IPath configPath = CheckstylePlugin.getDefault().getStateLocation();
+        IPath configPath = CheckstylePlugin.getDefaultPlugin().getStateLocation();
         configPath = configPath.append(CHECKSTYLE_CONFIG_FILE);
         return configPath.toFile();
     }

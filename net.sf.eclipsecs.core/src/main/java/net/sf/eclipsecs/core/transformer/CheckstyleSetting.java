@@ -74,7 +74,7 @@ public class CheckstyleSetting {
      *
      * @return A hashmap containing all checker-modules.
      */
-    public Map<String, Map<String, String>> getmCheckerModules() {
+    public Map<String, Map<String, String>> getCheckerModules() {
         return checkerModules;
     }
 
@@ -83,7 +83,7 @@ public class CheckstyleSetting {
      *
      * @return A hashmap containing all treewalker-modules.
      */
-    public Map<String, Map<String, String>> getmTreeWalkerModules() {
+    public Map<String, Map<String, String>> getTreeWalkerModules() {
         return treeWalkerModules;
     }
 
@@ -95,41 +95,41 @@ public class CheckstyleSetting {
      */
     public void addSetting(final CheckstyleSetting setting) {
         // add checker-modules
-        Iterator<String> modit = setting.getmCheckerModules().keySet().iterator();
+        Iterator<String> modit = setting.getCheckerModules().keySet().iterator();
         String module;
         while (modit.hasNext()) {
             module = modit.next();
             if (checkerModules.keySet().contains(module)) {
                 final Iterator<String> propit =
-                    setting.getmCheckerModules().get(module).keySet().iterator();
+                    setting.getCheckerModules().get(module).keySet().iterator();
                 String property;
                 while (propit.hasNext()) {
                     property = propit.next();
                     checkerModules.get(module).putIfAbsent(property,
-                        setting.getmCheckerModules().get(module).get(property));
+                        setting.getCheckerModules().get(module).get(property));
                 }
             }
             else {
-                checkerModules.put(module, setting.getmCheckerModules().get(module));
+                checkerModules.put(module, setting.getCheckerModules().get(module));
             }
         }
 
         // add treewalker-modules
-        modit = setting.getmTreeWalkerModules().keySet().iterator();
+        modit = setting.getTreeWalkerModules().keySet().iterator();
         while (modit.hasNext()) {
             module = modit.next();
             if (treeWalkerModules.keySet().contains(module)) {
                 final Iterator<String> propit =
-                    setting.getmTreeWalkerModules().get(module).keySet().iterator();
+                    setting.getTreeWalkerModules().get(module).keySet().iterator();
                 String property;
                 while (propit.hasNext()) {
                     property = propit.next();
                     treeWalkerModules.get(module).putIfAbsent(property,
-                        setting.getmTreeWalkerModules().get(module).get(property));
+                        setting.getTreeWalkerModules().get(module).get(property));
                 }
             }
             else {
-                treeWalkerModules.put(module, setting.getmTreeWalkerModules().get(module));
+                treeWalkerModules.put(module, setting.getTreeWalkerModules().get(module));
             }
         }
     }

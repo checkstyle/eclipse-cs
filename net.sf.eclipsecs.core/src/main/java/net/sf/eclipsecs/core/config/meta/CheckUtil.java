@@ -90,7 +90,7 @@ public final class CheckUtil {
      */
     private static AbstractCheck getCheck(String checkName) {
         final ClassLoader classLoader =
-            CheckstylePlugin.getDefault().getAddonExtensionClassLoader();
+            CheckstylePlugin.getDefaultPlugin().getAddonExtensionClassLoader();
         try {
             final Set<String> packageNames = PackageNamesLoader.getPackageNames(classLoader);
             return (AbstractCheck) new PackageObjectFactory(packageNames, classLoader)

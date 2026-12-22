@@ -82,7 +82,7 @@ public class SimpleFileSetsEditor implements FileSetsEditor {
 
         if (config == null) {
             final CheckConfigurationWorkingCopy[] allConfigs = propertyPageContext.configuration()
-                .getGlobalCheckConfigWorkingSet().getWorkingCopies();
+                .getGlobalConfigWorkingSet().getWorkingCopies();
             if (allConfigs.length > 0) {
                 config = allConfigs[0];
             }

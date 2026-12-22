@@ -50,7 +50,7 @@ public class CheckstylePlugin extends Plugin {
     private static Locale platformLocale;
 
     /** The shared instance. */
-    private static CheckstylePlugin plugin;
+    private static CheckstylePlugin defaultPlugin;
 
     /** The addon extension class loader. */
     private ClassLoader addonExtensionClassLoader;
@@ -59,7 +59,7 @@ public class CheckstylePlugin extends Plugin {
      * The constructor.
      */
     public CheckstylePlugin() {
-        plugin = this;
+        defaultPlugin = this;
     }
 
     @Override
@@ -81,8 +81,8 @@ public class CheckstylePlugin extends Plugin {
      *
      * @return The shared plug-in instance.
      */
-    public static CheckstylePlugin getDefault() {
-        return plugin;
+    public static CheckstylePlugin getDefaultPlugin() {
+        return defaultPlugin;
     }
 
     /**

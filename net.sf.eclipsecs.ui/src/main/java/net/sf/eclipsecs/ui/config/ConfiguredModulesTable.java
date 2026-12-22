@@ -209,7 +209,7 @@ public final class ConfiguredModulesTable extends Composite {
         final String concreteViewId = CheckConfigurationConfigureDialog.class.getName();
 
         final IDialogSettings workbenchSettings =
-            CheckstyleUiPlugin.getDefault().getDialogSettings();
+            CheckstyleUiPlugin.getDefaultPlugin().getDialogSettings();
         IDialogSettings settings = workbenchSettings.getSection(concreteViewId);
 
         if (settings == null) {

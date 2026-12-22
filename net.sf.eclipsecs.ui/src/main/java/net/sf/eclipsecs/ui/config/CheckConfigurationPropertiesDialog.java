@@ -63,7 +63,7 @@ public class CheckConfigurationPropertiesDialog extends TitleAreaDialog {
     private CheckConfigurationWorkingSet workingSet;
 
     /** The check configuration. */
-    private CheckConfigurationWorkingCopy checkConfig;
+    private CheckConfigurationWorkingCopy checkConfiguration;
 
     /** The editor for the configuration location. */
     private CheckConfigurationEditor configurationEditor;
@@ -94,7 +94,7 @@ public class CheckConfigurationPropertiesDialog extends TitleAreaDialog {
         super(parent);
         setHelpAvailable(false);
         this.workingSet = workingSet;
-        this.checkConfig = checkConfig;
+        this.checkConfiguration = checkConfig;
     }
 
     //
@@ -106,7 +106,7 @@ public class CheckConfigurationPropertiesDialog extends TitleAreaDialog {
      *
      * @return the check configuration working set
      */
-    public CheckConfigurationWorkingSet getCheckConfigurationWorkingSet() {
+    public CheckConfigurationWorkingSet getWorkingSet() {
         return workingSet;
     }
 
@@ -126,7 +126,7 @@ public class CheckConfigurationPropertiesDialog extends TitleAreaDialog {
      * @return the check configuration
      */
     public CheckConfigurationWorkingCopy getCheckConfiguration() {
-        return checkConfig;
+        return checkConfiguration;
     }
 
     @Override
@@ -166,18 +166,18 @@ public class CheckConfigurationPropertiesDialog extends TitleAreaDialog {
      */
     private void changeSelectedConfigurationType(ConfigurationType type, boolean isComboEnabled) {
         if (isComboEnabled) {
-            final String oldName = checkConfig.getName();
-            final String oldDescr = checkConfig.getDescription();
-            checkConfig = workingSet.newWorkingCopy(type);
+            final String oldName = checkConfiguration.getName();
+            final String oldDescr = checkConfiguration.getDescription();
+            checkConfiguration = workingSet.newWorkingCopy(type);
             try {
-                checkConfig.setName(oldName);
+                checkConfiguration.setName(oldName);
             }
             catch (CheckstylePluginException exception) {
                 // NOOP
             }
-            checkConfig.setDescription(oldDescr);
+            checkConfiguration.setDescription(oldDescr);
         }
-        createConfigurationEditor(checkConfig);
+        createConfigurationEditor(checkConfiguration);
     }
 
     @Override
@@ -195,7 +195,7 @@ public class CheckConfigurationPropertiesDialog extends TitleAreaDialog {
         btnProperties.addSelectionListener(SelectionListener.widgetSelectedAdapter(event -> {
             try {
                 configurationEditor.getEditedWorkingCopy();
-                new ResolvablePropertiesDialog(getShell(), checkConfig).open();
+                new ResolvablePropertiesDialog(getShell(), checkConfiguration).open();
             }
             catch (CheckstylePluginException exception) {
                 setErrorMessage(exception.getLocalizedMessage());
@@ -220,10 +220,10 @@ public class CheckConfigurationPropertiesDialog extends TitleAreaDialog {
     protected void okPressed() {
         try {
             // Check if the configuration is valid
-            checkConfig = configurationEditor.getEditedWorkingCopy();
+            checkConfiguration = configurationEditor.getEditedWorkingCopy();
 
             final int numUnresolvedProps =
-                CheckConfigurationTester.getUnresolvedProperties(checkConfig).size();
+                CheckConfigurationTester.getUnresolvedProperties(checkConfiguration).size();
 
             if (numUnresolvedProps > 0) {
 
@@ -241,7 +241,7 @@ public class CheckConfigurationPropertiesDialog extends TitleAreaDialog {
 
                 if (result == 0) {
                     final ResolvablePropertiesDialog propsDialog =
-                        new ResolvablePropertiesDialog(getShell(), checkConfig);
+                        new ResolvablePropertiesDialog(getShell(), checkConfiguration);
                     propsDialog.open();
                 }
                 else if (result == 1) {
@@ -275,7 +275,7 @@ public class CheckConfigurationPropertiesDialog extends TitleAreaDialog {
             final Point initialSize = this.getInitialSize();
             getShell().setSize(initialSize);
 
-            btnProperties.setEnabled(checkConfig.getType().isEditable());
+            btnProperties.setEnabled(checkConfiguration.getType().isEditable());
         }
         catch (CheckstylePluginException exception) {
             CheckstyleUiPlugin.errorDialog(getShell(), exception, true);
@@ -287,7 +287,7 @@ public class CheckConfigurationPropertiesDialog extends TitleAreaDialog {
      */
     private void initialize() {
         final ConfigurationType[] types;
-        if (checkConfig == null) {
+        if (checkConfiguration == null) {
             if (templateConfiguration != null) {
                 types = ConfigurationTypes.getConfigurableConfigTypes();
             }
@@ -295,7 +295,7 @@ public class CheckConfigurationPropertiesDialog extends TitleAreaDialog {
                 types = ConfigurationTypes.getCreatableConfigTypes();
             }
 
-            checkConfig = workingSet.newWorkingCopy(types[0]);
+            checkConfiguration = workingSet.newWorkingCopy(types[0]);
 
             if (templateConfiguration != null) {
 
@@ -307,9 +307,9 @@ public class CheckConfigurationPropertiesDialog extends TitleAreaDialog {
                 final String nameProposal =
                     NLS.bind(Messages.CheckConfigurationPropertiesDialog_CopyOfAddition,
                         templateConfiguration.getName());
-                setUniqueName(checkConfig, nameProposal);
-                checkConfig.setDescription(templateConfiguration.getDescription());
-                checkConfig.getResolvableProperties()
+                setUniqueName(checkConfiguration, nameProposal);
+                checkConfiguration.setDescription(templateConfiguration.getDescription());
+                checkConfiguration.getResolvableProperties()
                     .addAll(templateConfiguration.getResolvableProperties());
             }
             else {
@@ -323,11 +323,11 @@ public class CheckConfigurationPropertiesDialog extends TitleAreaDialog {
             this.setMessage(Messages.CheckConfigurationPropertiesDialog_msgEditCheckConfig);
             dialogView.disable();
             types = new ConfigurationType[] {
-                checkConfig.getType(),
+                checkConfiguration.getType(),
             };
         }
         dialogView.initConfigType(types);
-        createConfigurationEditor(checkConfig);
+        createConfigurationEditor(checkConfiguration);
     }
 
     /**

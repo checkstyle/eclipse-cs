@@ -86,12 +86,12 @@ public final class CheckstyleFileWriter {
         checkerElement.addElement(XmlTags.PROPERTY_TAG).addAttribute(XmlTags.NAME_TAG,
             XmlTags.SEVERITY_TAG).addAttribute(XmlTags.VALUE_TAG, "warning");
 
-        writeModules(checkstyleSetting.getmCheckerModules(), checkerElement);
+        writeModules(checkstyleSetting.getCheckerModules(), checkerElement);
 
         final Element treeWalkerElement = checkerElement.addElement(XmlTags.MODULE_TAG)
             .addAttribute(XmlTags.NAME_TAG, XmlTags.TREEWALKER_MODULE);
 
-        writeModules(checkstyleSetting.getmTreeWalkerModules(), treeWalkerElement);
+        writeModules(checkstyleSetting.getTreeWalkerModules(), treeWalkerElement);
 
         outStream.write(XmlUtil.toByteArray(document));
     }

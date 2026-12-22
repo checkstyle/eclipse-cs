@@ -43,7 +43,7 @@ public final class CheckstyleLog {
     }
 
     static {
-        log = CheckstylePlugin.getDefault().getLog();
+        log = CheckstylePlugin.getDefaultPlugin().getLog();
     }
 
     /**

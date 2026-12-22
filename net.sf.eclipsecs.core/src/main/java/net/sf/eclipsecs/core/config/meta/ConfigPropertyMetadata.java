@@ -46,7 +46,7 @@ public class ConfigPropertyMetadata {
     private String description;
 
     /** The list of possible property values. */
-    private List<String> enumeration = new ArrayList<>();
+    private List<String> propertyEnumeration = new ArrayList<>();
 
     /**
      * Creates the property metadata.
@@ -120,7 +120,7 @@ public class ConfigPropertyMetadata {
      *
      * @return The differing checkstyle default value.
      */
-    public String getOverrideDefault() {
+    public String getOverrideDefaultValue() {
         return overrideDefaultValue;
     }
 
@@ -130,7 +130,7 @@ public class ConfigPropertyMetadata {
      * @return Enumeration of values
      */
     public List<String> getPropertyEnumeration() {
-        return enumeration;
+        return propertyEnumeration;
     }
 
     /**

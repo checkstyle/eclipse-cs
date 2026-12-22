@@ -38,7 +38,7 @@ public class Stats {
     private int markerCount;
 
     /** The number of all markers in the workspace. */
-    private int markerCountWhole;
+    private int workspaceMarkerCount;
 
     /**
      * Constructeur.
@@ -47,13 +47,13 @@ public class Stats {
      *            la liste des MarkerStats
      * @param markerCount
      *            le nombre de marqueurs scannés
-     * @param markerCountWhole
+     * @param workspaceMarkerCount
      *            the number of all checkstyle markers in the workspace
      */
-    public Stats(Collection<MarkerStat> markerStats, int markerCount, int markerCountWhole) {
+    public Stats(Collection<MarkerStat> markerStats, int markerCount, int workspaceMarkerCount) {
         this.markerStats = markerStats;
         this.markerCount = markerCount;
-        this.markerCountWhole = markerCountWhole;
+        this.workspaceMarkerCount = workspaceMarkerCount;
     }
 
     /**
@@ -79,8 +79,8 @@ public class Stats {
      *
      * @return the number of all Checkstyle markers
      */
-    public int getMarkerCountAll() {
-        return markerCountWhole;
+    public int getWorkspaceMarkerCount() {
+        return workspaceMarkerCount;
     }
 
 }

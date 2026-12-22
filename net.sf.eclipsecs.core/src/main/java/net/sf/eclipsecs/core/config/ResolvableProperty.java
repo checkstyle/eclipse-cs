@@ -22,8 +22,6 @@ package net.sf.eclipsecs.core.config;
 
 import java.util.Objects;
 
-import com.google.common.base.MoreObjects;
-
 /**
  * Represents a configuration property who's value must be resolved.
  *
@@ -117,8 +115,8 @@ public class ResolvableProperty {
 
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this).add("propertyName", propertyName)
-            .add("value", value).toString();
+        return getClass().getSimpleName() + "{propertyName=" + propertyName
+            + ", value=" + value + "}";
     }
 
 }

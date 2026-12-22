@@ -149,7 +149,7 @@ public class CheckstylePropertyPage extends PropertyPage {
 
         // create the local configurations area
         final Control localConfigArea =
-            new LocalConfig(tabFolder, SWT.NONE, projectConfig.getLocalCheckConfigWorkingSet());
+            new LocalConfig(tabFolder, SWT.NONE, projectConfig.getLocalConfigWorkingSet());
 
         final TabItem mainItem = new TabItem(tabFolder, SWT.NULL);
         mainItem.setControl(mainTab);

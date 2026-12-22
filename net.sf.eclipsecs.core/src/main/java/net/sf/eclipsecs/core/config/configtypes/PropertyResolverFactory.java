@@ -60,7 +60,8 @@ public final class PropertyResolverFactory {
      *             the configuration file URL is malformed
      */
     public static PropertyResolver getPropertyResolver(CheckConfiguration config,
-        CheckstyleConfigurationFile configFile) throws IOException, URISyntaxException {
+        CheckstyleConfigurationFile configFile)
+            throws IOException, URISyntaxException {
         final MultiPropertyResolver multiResolver = new MultiPropertyResolver();
         multiResolver.addPropertyResolver(new ResolvablePropertyResolver(config));
 

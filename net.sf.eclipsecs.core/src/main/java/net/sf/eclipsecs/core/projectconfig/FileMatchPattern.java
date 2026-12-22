@@ -25,7 +25,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
-import com.google.common.base.MoreObjects;
 import net.sf.eclipsecs.core.Messages;
 import net.sf.eclipsecs.core.util.CheckstylePluginException;
 
@@ -35,7 +34,7 @@ import net.sf.eclipsecs.core.util.CheckstylePluginException;
 public class FileMatchPattern {
 
     /** Whether this is an include pattern. */
-    private boolean isIncludePattern = true;
+    private boolean includePattern = true;
 
     /** The compiled regex pattern. */
     private Pattern regexPattern;
@@ -50,7 +49,7 @@ public class FileMatchPattern {
      *            the pattern to copy
      */
     public FileMatchPattern(FileMatchPattern other) {
-        this.isIncludePattern = other.isIncludePattern;
+        this.includePattern = other.includePattern;
         this.regexPattern = other.regexPattern;
         this.patternString = other.patternString;
     }
@@ -115,22 +114,22 @@ public class FileMatchPattern {
     }
 
     /**
-     * Returns the isIncludePattern.
+     * Returns the includePattern.
      *
      * @return boolean
      */
     public boolean isIncludePattern() {
-        return isIncludePattern;
+        return includePattern;
     }
 
     /**
-     * Sets the isIncludePattern.
+     * Sets the includePattern.
      *
-     * @param isIncludePattern
-     *            The isIncludePattern to set
+     * @param includePattern
+     *            The includePattern to set
      */
-    public void setIsIncludePattern(boolean isIncludePattern) {
-        this.isIncludePattern = isIncludePattern;
+    public void setIncludePattern(boolean includePattern) {
+        this.includePattern = includePattern;
     }
 
     @Override
@@ -143,19 +142,19 @@ public class FileMatchPattern {
         }
 
         final FileMatchPattern rhs = (FileMatchPattern) obj;
-        return Objects.equals(isIncludePattern, rhs.isIncludePattern)
+        return Objects.equals(includePattern, rhs.includePattern)
             && Objects.equals(patternString, rhs.patternString);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(isIncludePattern, patternString);
+        return Objects.hash(includePattern, patternString);
     }
 
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this).add("patternString", patternString)
-            .add("isIncludePattern", isIncludePattern).toString();
+        return getClass().getSimpleName() + "{patternString=" + patternString
+            + ", isIncludePattern=" + includePattern + "}";
     }
 
 }

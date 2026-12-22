@@ -100,8 +100,8 @@ public class CheckstyleTransformer {
             name = nameit.next();
             rule = ruleit.next();
             try {
-                transformationClass =
-                    CheckstylePlugin.getDefault().getAddonExtensionClassLoader().loadClass(name);
+                transformationClass = CheckstylePlugin.getDefaultPlugin()
+                    .getAddonExtensionClassLoader().loadClass(name);
                 final AbstractCheckstyleTransformationClass transObj =
                     (AbstractCheckstyleTransformationClass) transformationClass
                         .getDeclaredConstructor().newInstance();

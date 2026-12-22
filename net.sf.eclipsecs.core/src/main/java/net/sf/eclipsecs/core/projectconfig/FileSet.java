@@ -26,7 +26,6 @@ import java.util.Objects;
 
 import org.eclipse.core.resources.IFile;
 
-import com.google.common.base.MoreObjects;
 import net.sf.eclipsecs.core.config.CheckConfiguration;
 
 /**
@@ -208,8 +207,10 @@ public class FileSet {
 
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this).add("enabled", enabled).add("name", name)
-            .add("fileMatchPatterns", fileMatchPatterns).add("checkConfig", checkConfig).toString();
+        return getClass().getSimpleName() + "{enabled=" + enabled
+            + ", name=" + name
+            + ", fileMatchPatterns=" + fileMatchPatterns
+            + ", checkConfig=" + checkConfig + "}";
     }
 
 }

@@ -314,7 +314,8 @@ public record CheckstyleMarkerFilter(boolean enabled, int onResource, IWorkingSe
      *             if the resource does not exist or the project is not open
      */
     private List<IMarker> findCheckstyleMarkers(IResource[] resources, int depth,
-        IProgressMonitor mon) throws CoreException {
+        IProgressMonitor mon)
+            throws CoreException {
         final List<IMarker> markers = new ArrayList<>();
         for (IResource resource : resources) {
             if (resource.isAccessible()) {

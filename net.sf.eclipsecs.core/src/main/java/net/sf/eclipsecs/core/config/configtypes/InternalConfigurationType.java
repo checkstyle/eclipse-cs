@@ -54,7 +54,7 @@ public class InternalConfigurationType extends AbstractConfigurationType {
      * @return the resolved location in the workspace
      */
     public static Path resolveLocationInWorkspace(String location) {
-        IPath configPath = CheckstylePlugin.getDefault().getStateLocation();
+        IPath configPath = CheckstylePlugin.getDefaultPlugin().getStateLocation();
         configPath = configPath.append(location);
         return configPath.toPath();
     }

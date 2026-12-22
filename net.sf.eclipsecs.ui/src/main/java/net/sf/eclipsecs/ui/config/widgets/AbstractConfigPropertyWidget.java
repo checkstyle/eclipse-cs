@@ -119,7 +119,7 @@ public abstract class AbstractConfigPropertyWidget implements ConfigPropertyWidg
             initValue = prop.getValue();
         }
         if (initValue == null) {
-            initValue = prop.getMetaData().getOverrideDefault();
+            initValue = prop.getMetaData().getOverrideDefaultValue();
         }
         if (initValue == null) {
             initValue = prop.getMetaData().getDefaultValue();

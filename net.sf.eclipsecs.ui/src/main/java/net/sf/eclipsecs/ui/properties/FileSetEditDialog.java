@@ -162,7 +162,7 @@ public final class FileSetEditDialog extends TitleAreaDialog {
     public void create() {
         super.create();
 
-        SwtUtil.addResizeSupport(this, CheckstyleUiPlugin.getDefault().getDialogSettings(),
+        SwtUtil.addResizeSupport(this, CheckstyleUiPlugin.getDefaultPlugin().getDialogSettings(),
             FileSetEditDialog.class.getName());
     }
 

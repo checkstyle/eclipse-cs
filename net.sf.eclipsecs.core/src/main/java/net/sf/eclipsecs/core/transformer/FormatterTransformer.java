@@ -84,7 +84,8 @@ public class FormatterTransformer {
      *             an unexpected exception occurred
      */
     private List<AbstractFormatterTransformationClass> loadTransformationClasses(
-        Map<String, String> formatterSettings) throws CheckstylePluginException {
+        Map<String, String> formatterSettings)
+            throws CheckstylePluginException {
         final List<AbstractFormatterTransformationClass> targetTransformers = new ArrayList<>();
         for (Map.Entry<String, String> entry : formatterSettings.entrySet()) {
             final String rule = entry.getKey();
@@ -119,7 +120,8 @@ public class FormatterTransformer {
     private static Map<String, Class<? extends AbstractFormatterTransformationClass>>
         discoverTransformers() {
         final String formatterKeyAnnotation = FormatterKey.class.getName();
-        final ClassLoader loader = CheckstylePlugin.getDefault().getAddonExtensionClassLoader();
+        final ClassLoader loader =
+            CheckstylePlugin.getDefaultPlugin().getAddonExtensionClassLoader();
         final ClassGraph classGraph = new ClassGraph().enableClassLoaders(loader).enableClassInfo()
             .enableAnnotationInfo();
         try (ScanResult scanResult = classGraph.scan()) {

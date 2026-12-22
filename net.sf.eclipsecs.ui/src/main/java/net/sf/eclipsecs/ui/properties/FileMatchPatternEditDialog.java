@@ -132,7 +132,7 @@ public class FileMatchPatternEditDialog extends TitleAreaDialog {
                 this.pattern.setMatchPattern(submittedPattern);
             }
 
-            this.pattern.setIsIncludePattern(includeButton.getSelection());
+            this.pattern.setIncludePattern(includeButton.getSelection());
             super.okPressed();
         }
         catch (PatternSyntaxException | CheckstylePluginException exception) {

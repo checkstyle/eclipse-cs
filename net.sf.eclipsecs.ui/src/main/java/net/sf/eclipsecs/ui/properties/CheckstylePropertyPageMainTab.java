@@ -182,7 +182,7 @@ public final class CheckstylePropertyPageMainTab extends Composite {
                     }
 
                 };
-                dialog.setPrefStore(CheckstyleUiPlugin.getDefault().getPreferenceStore());
+                dialog.setPrefStore(CheckstyleUiPlugin.getDefaultPlugin().getPreferenceStore());
                 dialog.setPrefKey(CheckstyleUiPluginPrefs.PREF_FILESET_WARNING);
                 dialog.open();
 

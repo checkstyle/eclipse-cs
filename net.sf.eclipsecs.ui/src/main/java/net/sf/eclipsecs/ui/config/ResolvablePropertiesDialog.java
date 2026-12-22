@@ -66,7 +66,7 @@ public class ResolvablePropertiesDialog extends TitleAreaDialog {
     //
 
     /** The check configuration. */
-    private CheckConfigurationWorkingCopy checkConfig;
+    private CheckConfigurationWorkingCopy checkConfiguration;
 
     /** The list of properties. */
     private List<ResolvableProperty> resolvableProperties;
@@ -90,7 +90,7 @@ public class ResolvablePropertiesDialog extends TitleAreaDialog {
         super(parent);
         setShellStyle(getShellStyle() | SWT.RESIZE | SWT.MAX);
         setHelpAvailable(false);
-        this.checkConfig = checkConfig;
+        this.checkConfiguration = checkConfig;
     }
 
     //
@@ -103,7 +103,7 @@ public class ResolvablePropertiesDialog extends TitleAreaDialog {
      * @return the check configuration
      */
     public CheckConfigurationWorkingCopy getCheckConfiguration() {
-        return checkConfig;
+        return checkConfiguration;
     }
 
     @Override
@@ -111,7 +111,7 @@ public class ResolvablePropertiesDialog extends TitleAreaDialog {
         super.create();
         initialize();
 
-        SwtUtil.addResizeSupport(this, CheckstyleUiPlugin.getDefault().getDialogSettings(),
+        SwtUtil.addResizeSupport(this, CheckstyleUiPlugin.getDefaultPlugin().getDialogSettings(),
             ResolvablePropertiesDialog.class.getName());
     }
 
@@ -186,8 +186,8 @@ public class ResolvablePropertiesDialog extends TitleAreaDialog {
         }
 
         if (!error) {
-            checkConfig.getResolvableProperties().clear();
-            checkConfig.getResolvableProperties().addAll(resolvableProperties);
+            checkConfiguration.getResolvableProperties().clear();
+            checkConfiguration.getResolvableProperties().addAll(resolvableProperties);
             super.okPressed();
         }
     }
@@ -199,7 +199,7 @@ public class ResolvablePropertiesDialog extends TitleAreaDialog {
         // clone the properties so that changes don't directly reflect back into
         // the configuration
         resolvableProperties = new ArrayList<>();
-        for (ResolvableProperty prop : checkConfig.getResolvableProperties()) {
+        for (ResolvableProperty prop : checkConfiguration.getResolvableProperties()) {
             resolvableProperties.add(new ResolvableProperty(prop));
         }
         dialogView.setResolvableProperties(resolvableProperties);
@@ -252,7 +252,8 @@ public class ResolvablePropertiesDialog extends TitleAreaDialog {
      * Searches for unresolved properties and offers to add them to the dialog.
      */
     private void findPropertyItems() {
-        final CheckConfigurationWorkingCopy clone = new CheckConfigurationWorkingCopy(checkConfig);
+        final CheckConfigurationWorkingCopy clone =
+            new CheckConfigurationWorkingCopy(checkConfiguration);
         clone.getResolvableProperties().clear();
         clone.getResolvableProperties().addAll(resolvableProperties);
 
@@ -313,7 +314,7 @@ public class ResolvablePropertiesDialog extends TitleAreaDialog {
         final String concreteViewId = ResolvablePropertiesDialog.class.getName();
 
         final IDialogSettings workbenchSettings =
-            CheckstyleUiPlugin.getDefault().getDialogSettings();
+            CheckstyleUiPlugin.getDefaultPlugin().getDialogSettings();
         IDialogSettings settings = workbenchSettings.getSection(concreteViewId);
 
         if (settings == null) {

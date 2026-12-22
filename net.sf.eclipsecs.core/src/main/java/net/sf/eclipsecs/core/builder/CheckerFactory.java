@@ -217,14 +217,15 @@ public final class CheckerFactory {
      *             an unexpected exception occurred
      */
     private static Checker createCheckerInternal(InputSource input, PropertyResolver propResolver,
-        IProject project) throws CheckstyleException, CheckstylePluginException {
+        IProject project)
+            throws CheckstyleException, CheckstylePluginException {
 
         // load configuration
         final Configuration configuration =
             ConfigurationLoader.loadConfiguration(input, propResolver, IgnoredModulesOptions.OMIT);
 
         final ClassLoader moduleClassLoader =
-            CheckstylePlugin.getDefault().getAddonExtensionClassLoader();
+            CheckstylePlugin.getDefaultPlugin().getAddonExtensionClassLoader();
         final Set<String> packageNames = PackageNamesLoader.getPackageNames(moduleClassLoader);
 
         // create and configure checker

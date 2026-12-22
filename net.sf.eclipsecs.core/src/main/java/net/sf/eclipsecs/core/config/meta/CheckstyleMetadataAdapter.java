@@ -209,8 +209,8 @@ public class CheckstyleMetadataAdapter {
         final List<String> resultList = new ArrayList<>();
         Class<?> providerClass = null;
         try {
-            providerClass =
-                CheckstylePlugin.getDefault().getAddonExtensionClassLoader().loadClass(className);
+            providerClass = CheckstylePlugin.getDefaultPlugin().getAddonExtensionClassLoader()
+                .loadClass(className);
             @SuppressWarnings({
                 "rawtypes", "unchecked"
             })

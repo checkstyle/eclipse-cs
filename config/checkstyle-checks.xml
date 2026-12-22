@@ -22,9 +22,9 @@
 
   <property name="fileExtensions" value="java, properties, xml, vm, g, g4, dtd"/>
 
-  <!-- BeforeExecutionFileFilters is required for sources that are based on java9 -->
+  <!-- Test inputs are deliberately not compliant with this configuration. -->
   <module name="BeforeExecutionExclusionFileFilter">
-    <property name="fileNamePattern" value="module\-info\.java$" />
+    <property name="fileNamePattern" value="[\\/]InputJavaParser.java$"/>
   </module>
 
   <!-- Filters -->
@@ -296,6 +296,7 @@
       <property name="tokens" value="CTOR_DEF"/>
       <property name="tokens" value="RECORD_DEF"/>
       <property name="tokens" value="COMPACT_CTOR_DEF"/>
+      <property name="tokens" value="MODULE_DEF"/>
       <property name="allowSamelineSingleParameterlessAnnotation" value="false"/>
     </module>
     <module name="AnnotationOnSameLine">
@@ -398,6 +399,9 @@
     <module name="RightCurly">
       <property name="tokens" value="INTERFACE_DEF"/>
       <property name="option" value="alone_or_singleline"/>
+    </module>
+    <module name="GoogleRightCurly">
+      <property name="severity" value="ignore"/>
     </module>
 
     <!-- Class Design -->
@@ -618,6 +622,7 @@
                        UNARY_PLUS, INC, DEC, LNOT, BNOT, POST_INC, POST_DEC, DOT, INDEX_OP,
                        LITERAL_NEW, BOR, BXOR, BAND, QUESTION, TYPECAST"/>
     </module>
+    <module name="UnnecessaryPermitsClause"/>
     <module name="UnnecessarySemicolonAfterOuterTypeDeclaration"/>
     <module name="UnnecessarySemicolonAfterTypeMemberDeclaration"/>
     <module name="UnnecessarySemicolonInEnumeration"/>
@@ -780,6 +785,7 @@
     <module name="JavadocParagraph"/>
     <module name="JavadocParamOrder"/>
     <module name="JavadocRegexp"/>
+    <module name="JavadocSeeTagOrder"/>
     <module name="JavadocTagContinuationIndentation"/>
     <module name="JavadocThrowsOrder"/>
     <module name="JavadocType">
@@ -875,6 +881,7 @@
        -->
       <property name="severity" value="ignore"/>
     </module>
+    <module name="OpenjdkMethodThrowsAlignment"/>
     <module name="OuterTypeFilename"/>
     <module name="TodoComment">
       <property name="format" value="(TODO)|(FIXME)" />
@@ -1077,7 +1084,7 @@
                value="COMMA, SEMI, TYPECAST, LITERAL_IF, LITERAL_ELSE, LITERAL_RETURN,
                     LITERAL_WHILE, LITERAL_DO, LITERAL_FOR, LITERAL_FINALLY, DO_WHILE, ELLIPSIS,
                     LITERAL_SWITCH, LITERAL_SYNCHRONIZED, LITERAL_TRY, LITERAL_CATCH, LAMBDA,
-                    LITERAL_YIELD, LITERAL_CASE, LITERAL_WHEN, ANNOTATIONS"/>
+                    LITERAL_YIELD, LITERAL_CASE, LITERAL_WHEN, ANNOTATIONS, SINGLE_LINE_COMMENT"/>
     </module>
     <module name="WhitespaceAround"/>
     <module name="WhitespaceBeforeEmptyBody"/>

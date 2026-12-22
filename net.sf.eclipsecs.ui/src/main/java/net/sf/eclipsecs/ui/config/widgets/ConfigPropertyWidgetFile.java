@@ -136,8 +136,8 @@ public final class ConfigPropertyWidgetFile extends AbstractConfigPropertyWidget
     public void restorePropertyDefault() {
         final ConfigPropertyMetadata metadata = getConfigProperty().getMetaData();
         String defaultValue = metadata.getDefaultValue();
-        if (metadata.getOverrideDefault() != null) {
-            defaultValue = metadata.getOverrideDefault();
+        if (metadata.getOverrideDefaultValue() != null) {
+            defaultValue = metadata.getOverrideDefaultValue();
         }
         if (defaultValue == null) {
             defaultValue = "";
@@ -155,8 +155,8 @@ public final class ConfigPropertyWidgetFile extends AbstractConfigPropertyWidget
         final SubjectControlContentAssistant contentAssistant =
             new SubjectControlContentAssistant();
 
-        contentAssistant
-            .setRestoreCompletionProposalSize(CheckstyleUiPlugin.getDefault().getDialogSettings());
+        contentAssistant.setRestoreCompletionProposalSize(
+            CheckstyleUiPlugin.getDefaultPlugin().getDialogSettings());
 
         final IContentAssistProcessor processor = new PropertiesContentAssistProcessor();
         contentAssistant.setContentAssistProcessor(processor, IDocument.DEFAULT_CONTENT_TYPE);

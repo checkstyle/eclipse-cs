@@ -123,7 +123,8 @@ public class CheckstyleBuilder extends IncrementalProjectBuilder {
 
     @Override
     protected final IProject[] build(final int kind, @SuppressWarnings("rawtypes") final Map args,
-        final IProgressMonitor monitor) throws CoreException {
+        final IProgressMonitor monitor)
+            throws CoreException {
 
         // get the associated project for this builder
         final IProject project = getProject();
@@ -223,7 +224,8 @@ public class CheckstyleBuilder extends IncrementalProjectBuilder {
      */
     public final <T extends IResource> void handleBuildSelection(final Collection<T> resources,
         final ProjectConfiguration configuration, final IProgressMonitor monitor,
-        final IProject project, final int kind) throws CoreException {
+        final IProject project, final int kind)
+            throws CoreException {
         // on full build remove all previous checkstyle markers
         if (kind == IncrementalProjectBuilder.FULL_BUILD) {
             project.deleteMarkers(CheckstyleMarker.MARKER_ID, false, IResource.DEPTH_INFINITE);
@@ -334,7 +336,8 @@ public class CheckstyleBuilder extends IncrementalProjectBuilder {
      *             an unexpected error occurred
      */
     private Collection<IResource> getResources(final IResourceDelta delta,
-        final List<AuditFilter> filters) throws CoreException {
+        final List<AuditFilter> filters)
+            throws CoreException {
 
         final List<IResource> resources = new ArrayList<>();
 
@@ -385,7 +388,8 @@ public class CheckstyleBuilder extends IncrementalProjectBuilder {
      *             an unexpected error occurred
      */
     private Collection<IResource> getResources(final IContainer container,
-        final List<AuditFilter> filters) throws CoreException {
+        final List<AuditFilter> filters)
+            throws CoreException {
 
         final List<IResource> resources = new ArrayList<>();
 

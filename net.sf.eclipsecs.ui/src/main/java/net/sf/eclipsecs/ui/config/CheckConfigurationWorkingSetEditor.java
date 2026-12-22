@@ -278,7 +278,7 @@ public final class CheckConfigurationWorkingSetEditor extends Composite {
         final String concreteViewId = workingSet.getClass().getName();
 
         final IDialogSettings workbenchSettings =
-            CheckstyleUiPlugin.getDefault().getDialogSettings();
+            CheckstyleUiPlugin.getDefaultPlugin().getDialogSettings();
         IDialogSettings settings = workbenchSettings.getSection(concreteViewId);
 
         if (settings == null) {
