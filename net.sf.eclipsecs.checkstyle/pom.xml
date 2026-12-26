@@ -11,7 +11,7 @@
     <name>Checkstyle Core Library Plugin</name>
 
     <properties>
-        <checkstyle.version>14.3.0</checkstyle.version>
+        <checkstyle.version>14.5.0</checkstyle.version>
     </properties>
     <build>
         <plugins>
