@@ -57,22 +57,22 @@ public final class SelectionTool {
      */
     public static List<IResource> resolveSelection(IWorkbenchPart part, ISelection selection) {
         List<IResource> resources = Collections.emptyList();
-        if (part instanceof IEditorPart editor) {
+        if (part instanceof final IEditorPart editor) {
             final IFile file = ResourceUtil.getFile(editor.getEditorInput());
             if (file != null) {
                 resources = List.of(file);
             }
         }
-        else if (selection instanceof IStructuredSelection structuredSelection) {
+        else if (selection instanceof final IStructuredSelection structuredSelection) {
             resources = new ArrayList<>();
             for (Object object : structuredSelection) {
-                if (object instanceof IWorkingSet workingSet) {
+                if (object instanceof final IWorkingSet workingSet) {
                     final IAdaptable[] elements = workingSet.getElements();
                     for (IAdaptable element : elements) {
                         considerAdaptable(element).ifPresent(resources::add);
                     }
                 }
-                else if (object instanceof IAdaptable adaptable) {
+                else if (object instanceof final IAdaptable adaptable) {
                     considerAdaptable(adaptable).ifPresent(resources::add);
                 }
             }

@@ -147,7 +147,7 @@ public final class FileSetEditDialogMatchedFilesPreview extends Composite {
 
         @Override
         public boolean select(Viewer viewer, Object parentElement, Object element) {
-            return element instanceof IFile file && fileSet.includesFile(file);
+            return element instanceof final IFile file && fileSet.includesFile(file);
         }
 
     }

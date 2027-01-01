@@ -156,13 +156,13 @@ public class SimplifyBooleanReturnQuickfix extends AbstractASTResolution {
      */
     private static Optional<Boolean> isReturnStatementTrue(final Statement node) {
         Optional<Boolean> isReturnStatementTrue = Optional.empty();
-        if (node instanceof ReturnStatement returnStatement) {
+        if (node instanceof final ReturnStatement returnStatement) {
             final Expression expression = returnStatement.getExpression();
-            if (expression instanceof BooleanLiteral booleanLiteral) {
+            if (expression instanceof final BooleanLiteral booleanLiteral) {
                 isReturnStatementTrue = Optional.of(booleanLiteral.booleanValue());
             }
         }
-        else if (node instanceof Block block) {
+        else if (node instanceof final Block block) {
             // the return statement might be wrapped in a block statement
             @SuppressWarnings("unchecked")
             final List<Statement> statements = block.statements();
@@ -182,7 +182,7 @@ public class SimplifyBooleanReturnQuickfix extends AbstractASTResolution {
      */
     private static Expression removeNotFromCondition(final Expression condition) {
         Expression fixedCondition = condition;
-        if (condition instanceof PrefixExpression prefix
+        if (condition instanceof final PrefixExpression prefix
             && PrefixExpression.Operator.NOT.equals(prefix.getOperator())) {
             fixedCondition = prefix.getOperand();
         }

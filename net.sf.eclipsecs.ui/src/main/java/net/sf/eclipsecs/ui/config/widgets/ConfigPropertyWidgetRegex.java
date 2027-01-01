@@ -205,6 +205,7 @@ public final class ConfigPropertyWidgetRegex extends AbstractConfigPropertyWidge
         public void keyReleased(KeyEvent e) {
             testRegex();
         }
+
     }
 
 }

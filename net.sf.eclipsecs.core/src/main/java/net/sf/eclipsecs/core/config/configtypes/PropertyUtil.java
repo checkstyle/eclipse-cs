@@ -111,7 +111,8 @@ public final class PropertyUtil {
      * Parses a string containing {@code ${xxx}} style property references into two lists. The
      * first list is a collection of text fragments, while the other is a set of string property
      * names. {@code null} entries in the first list indicate a property reference from the
-     * second list.
+     * second list. Code copied from ant -
+     * http://cvs.apache.org/viewcvs/jakarta-ant/src/main/org/apache/tools/ant/ProjectHelper.java
      *
      * @param aValue
      *            Text to parse. Must not be {@code null}.
@@ -121,8 +122,7 @@ public final class PropertyUtil {
      *            List to add property names to. Must not be {@code null}.
      * @throws CheckstyleException
      *             if the string contains an opening {@code ${} without a closing
-     *             {@code }} Code copied from ant -
-     *             http://cvs.apache.org/viewcvs/jakarta-ant/src/main/org/apache/tools/ant/ProjectHelper.java
+     *             {@code }}
      */
     private static void parsePropertyString(String aValue, List<String> aFragments,
         List<String> aPropertyRefs)

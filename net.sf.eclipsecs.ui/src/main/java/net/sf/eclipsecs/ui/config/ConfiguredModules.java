@@ -155,6 +155,7 @@ public final class ConfiguredModules extends Composite {
                 && currentGroup.getGroupName().equals(rule.identity().group().getGroupName());
 
         }
+
     }
 
     /**
@@ -188,6 +189,7 @@ public final class ConfiguredModules extends Composite {
             return !Severity.IGNORE.equals(module.getSeverity())
                 || !module.getMetaData().hasSeverity();
         }
+
     }
 
 }

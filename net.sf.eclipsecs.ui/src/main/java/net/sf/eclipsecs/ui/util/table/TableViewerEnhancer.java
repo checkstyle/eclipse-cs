@@ -294,6 +294,7 @@ public final class TableViewerEnhancer {
             }
             return result;
         }
+
     }
 
 }

@@ -145,6 +145,7 @@ public final class CheckConfigurationTester {
         public List<ResolvableProperty> getUnresolvedProperties() {
             return unresolvedProperties;
         }
+
     }
 
 }

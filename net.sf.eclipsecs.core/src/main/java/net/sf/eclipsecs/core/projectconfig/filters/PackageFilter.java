@@ -74,7 +74,7 @@ public class PackageFilter extends AbstractFilter {
     @Override
     public boolean accept(Object object) {
         boolean accept = true;
-        if (object instanceof IResource resource) {
+        if (object instanceof final IResource resource) {
             final IContainer folder;
             if (resource instanceof IContainer) {
                 folder = (IContainer) resource;

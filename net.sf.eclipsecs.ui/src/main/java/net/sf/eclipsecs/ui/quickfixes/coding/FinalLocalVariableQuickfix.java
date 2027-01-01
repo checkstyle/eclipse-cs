@@ -117,6 +117,7 @@ public class FinalLocalVariableQuickfix extends AbstractASTResolution {
             }
             return true;
         }
+
     }
 
 }

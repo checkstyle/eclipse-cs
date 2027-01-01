@@ -46,7 +46,7 @@ public class CheckConfigurationLabelProvider extends LabelProvider {
     @Override
     public String getText(Object element) {
         final String text;
-        if (element instanceof CheckConfiguration checkConfig) {
+        if (element instanceof final CheckConfiguration checkConfig) {
             final String suffix;
             if (checkConfig.isGlobal()) {
                 suffix = Messages.CheckConfigurationLabelProvider_suffixGlobal;
@@ -65,7 +65,7 @@ public class CheckConfigurationLabelProvider extends LabelProvider {
     @Override
     public Image getImage(Object element) {
         Image image = null;
-        if (element instanceof CheckConfiguration checkConfig) {
+        if (element instanceof final CheckConfiguration checkConfig) {
             image = ConfigurationTypesUi.getConfigurationTypeImage(checkConfig.getType());
         }
         return image;

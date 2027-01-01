@@ -61,7 +61,7 @@ public class FilesInSyncFilter extends AbstractFilter {
     @Override
     public boolean accept(Object element) {
         boolean accept = true;
-        if (element instanceof IFile file) {
+        if (element instanceof final IFile file) {
             final IProject project = file.getProject();
             if (RepositoryProvider.isShared(project)) {
                 final RepositoryProvider provider = RepositoryProvider.getProvider(project);

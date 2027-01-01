@@ -189,7 +189,7 @@ public class ComplexFileSetsEditor implements FileSetsEditor {
         @Override
         public String getColumnText(Object element, int columnIndex) {
             final String columnText;
-            if (element instanceof FileSet fileSet) {
+            if (element instanceof final FileSet fileSet) {
                 columnText = switch (columnIndex) {
                     case 0 -> new String();
                     case 1 -> fileSet.getName();
@@ -217,6 +217,7 @@ public class ComplexFileSetsEditor implements FileSetsEditor {
         public Image getColumnImage(Object element, int columnIndex) {
             return null;
         }
+
     }
 
     /**
@@ -250,6 +251,7 @@ public class ComplexFileSetsEditor implements FileSetsEditor {
 
             return result;
         }
+
     }
 
 }

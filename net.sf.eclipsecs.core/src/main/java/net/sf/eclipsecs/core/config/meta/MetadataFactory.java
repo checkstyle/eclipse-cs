@@ -470,8 +470,7 @@ public final class MetadataFactory {
      *            the metadata xml file
      * @param classLoader
      *            the class loader to use
-     * @return the corresponding ResourceBundle for the metadata file or {@code null} if none
-     *         exists
+     * @return the corresponding ResourceBundle for the metadata file or {@code null} if none exists
      */
     private static ResourceBundle getMetadataI18nBundle(String metadataFile,
         ClassLoader classLoader) {

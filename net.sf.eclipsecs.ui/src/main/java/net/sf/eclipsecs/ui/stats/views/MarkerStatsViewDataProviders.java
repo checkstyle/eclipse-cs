@@ -133,6 +133,7 @@ public record MarkerStatsViewDataProviders(MarkerStatsViewMasterDataProviders ma
      * Content provider for the master table viewer.
      */
     public static final class MasterContentProvider implements IStructuredContentProvider {
+
         /** The current marker stats. */
         private Object[] currentMarkerStats;
 
@@ -161,6 +162,7 @@ public record MarkerStatsViewDataProviders(MarkerStatsViewMasterDataProviders ma
         public void inputChanged(Viewer viewer, Object oldInput, Object newInput) {
             currentMarkerStats = null;
         }
+
     }
 
     /**

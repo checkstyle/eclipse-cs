@@ -83,7 +83,9 @@ public class TransformFormatterRulesJob extends WorkspaceJob {
                 }
                 catch (CheckstylePluginException exception) {
                     throw new CoreException(new Status(IStatus.ERROR, CheckstylePlugin.PLUGIN_ID,
-                        IStatus.ERROR, exception.getMessage(), exception));
+                        IStatus.ERROR,
+                        "Failed to transform formatter rules for project " + project.getName(),
+                        exception));
                 }
                 status = Status.OK_STATUS;
             }

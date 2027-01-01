@@ -99,7 +99,8 @@ public class FilterSettings extends Composite {
             .hint(SWT.DEFAULT, FILTER_LIST_HEIGHT).applyTo(txtFilterDescription);
 
         filterList.addSelectionChangedListener(event -> {
-            if (event.getStructuredSelection().getFirstElement() instanceof AuditFilter filterDef) {
+            if (event.getStructuredSelection()
+                .getFirstElement() instanceof final AuditFilter filterDef) {
                 txtFilterDescription.setText(filterDef.getDescription());
                 // activate edit button
                 btnEditFilter.setEnabled(PluginFilterEditors.hasEditor(filterDef));
@@ -135,7 +136,7 @@ public class FilterSettings extends Composite {
         filterList.addDoubleClickListener(
             event -> openFilterEditor(event.getSelection(), filterList, project));
         filterList.addCheckStateListener(event -> {
-            if (event.getElement() instanceof AuditFilter filter) {
+            if (event.getElement() instanceof final AuditFilter filter) {
                 if (filter.isReadonly()) {
                     event.getCheckable().setChecked(event.getElement(), true);
                 }
@@ -159,8 +160,8 @@ public class FilterSettings extends Composite {
      */
     private void openFilterEditor(ISelection selection, CheckboxTableViewer filterList,
         IProject project) {
-        if (selection instanceof IStructuredSelection structuredSelection) {
-            if (structuredSelection.getFirstElement() instanceof AuditFilter filterDef) {
+        if (selection instanceof final IStructuredSelection structuredSelection) {
+            if (structuredSelection.getFirstElement() instanceof final AuditFilter filterDef) {
                 try {
                     if (PluginFilterEditors.hasEditor(filterDef)) {
                         final FilterEditor editableFilter =
@@ -196,7 +197,7 @@ public class FilterSettings extends Composite {
         @Override
         public String getText(Object element) {
             final StringBuilder buf = new StringBuilder();
-            if (element instanceof AuditFilter filter) {
+            if (element instanceof final AuditFilter filter) {
                 buf.append(filter.getName());
                 if (filter.getPresentableFilterData() != null) {
                     buf.append(": ").append(filter.getPresentableFilterData());
@@ -207,6 +208,7 @@ public class FilterSettings extends Composite {
             }
             return buf.toString();
         }
+
     }
 
     /**

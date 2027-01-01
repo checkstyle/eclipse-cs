@@ -193,6 +193,7 @@ public final class CheckstylePropertyPageMainTab extends Composite {
             fileSetsContainer.update();
             fileSetsContainer.layout();
         }
+
     }
 
 }

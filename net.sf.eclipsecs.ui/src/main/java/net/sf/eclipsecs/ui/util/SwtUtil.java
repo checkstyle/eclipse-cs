@@ -156,6 +156,7 @@ public final class SwtUtil {
         public void mouseHover(MouseEvent e) {
             // NOOP
         }
+
     }
 
     /**
@@ -197,6 +198,7 @@ public final class SwtUtil {
                 Display.getCurrent().beep();
             }
         }
+
     }
 
     /**
@@ -380,6 +382,7 @@ public final class SwtUtil {
             bounds.put(MAXIMIZED, maximized);
             bounds.put(MINIMIZED, minimized);
         }
+
     }
 
 }

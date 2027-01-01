@@ -149,9 +149,11 @@ public class CheckstyleBuilder extends IncrementalProjectBuilder {
                 else {
                     message = Messages.CheckstyleBuilder_msgErrorUnknown;
                 }
-                final Status status =
-                    new Status(IStatus.ERROR, CheckstylePlugin.PLUGIN_ID, IStatus.ERROR, message,
-                        exception);
+                final Status status = new Status(IStatus.ERROR, CheckstylePlugin.PLUGIN_ID,
+                    IStatus.ERROR,
+                    "Failed to get Checkstyle configuration for project " + project.getName()
+                        + ": " + message,
+                    exception);
                 throw new CoreException(status);
             }
 
@@ -257,7 +259,9 @@ public class CheckstyleBuilder extends IncrementalProjectBuilder {
         }
         catch (CheckstylePluginException exception) {
             final Status status = new Status(IStatus.ERROR, CheckstylePlugin.PLUGIN_ID,
-                IStatus.ERROR, exception.getLocalizedMessage(), exception);
+                IStatus.ERROR,
+                "Failed to run Checkstyle builder on project " + project.getName(),
+                exception);
             throw new CoreException(status);
         }
     }

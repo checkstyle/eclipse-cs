@@ -150,12 +150,12 @@ public final class AvailableModulesViewer extends Composite {
     private void newModule(IStructuredSelection selection) {
         final List<RuleMetadata> rules = new ArrayList<>();
         for (Object element : selection) {
-            if (element instanceof RuleGroupMetadata group) {
+            if (element instanceof final RuleGroupMetadata group) {
                 // if group is selected add all modules from this group
                 rules.addAll(group.getRuleMetadata());
 
             }
-            else if (element instanceof RuleMetadata rule) {
+            else if (element instanceof final RuleMetadata rule) {
                 rules.add(rule);
             }
         }
@@ -212,10 +212,12 @@ public final class AvailableModulesViewer extends Composite {
 
         @Override
         protected boolean isLeafMatch(Viewer viewer, Object element) {
-            return element instanceof RuleMetadata rule && (wordMatches(rule.identity().ruleName())
-                || wordMatches(rule.identity().internalName())
-                || wordMatches(rule.identity().description()));
+            return element instanceof final RuleMetadata rule
+                && (wordMatches(rule.identity().ruleName())
+                    || wordMatches(rule.identity().internalName())
+                    || wordMatches(rule.identity().description()));
         }
+
     }
 
     /**
@@ -287,6 +289,7 @@ public final class AvailableModulesViewer extends Composite {
         public void inputChanged(Viewer viewer, Object oldInput, Object newInput) {
             // NOOP
         }
+
     }
 
     /**
@@ -385,6 +388,7 @@ public final class AvailableModulesViewer extends Composite {
 
             return used;
         }
+
     }
 
     /**
