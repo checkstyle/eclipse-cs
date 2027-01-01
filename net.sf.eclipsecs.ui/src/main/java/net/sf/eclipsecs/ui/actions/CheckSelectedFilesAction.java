@@ -89,7 +89,7 @@ public class CheckSelectedFilesAction extends AbstractHandler implements IObject
     private void checkSelection(IStructuredSelection selection) {
         final Set<IResource> resources = new HashSet<>();
         for (Object object : selection.toList()) {
-            if (object instanceof IAdaptable adaptable) {
+            if (object instanceof final IAdaptable adaptable) {
                 final var resource = adaptable.getAdapter(IResource.class);
                 if (resource != null) {
                     resources.add(resource);
@@ -139,7 +139,8 @@ public class CheckSelectedFilesAction extends AbstractHandler implements IObject
 
     @Override
     public Object execute(ExecutionEvent event) throws ExecutionException {
-        if (HandlerUtil.getCurrentSelection(event) instanceof IStructuredSelection selection) {
+        if (HandlerUtil
+            .getCurrentSelection(event) instanceof final IStructuredSelection selection) {
             checkSelection(selection);
         }
         return null;

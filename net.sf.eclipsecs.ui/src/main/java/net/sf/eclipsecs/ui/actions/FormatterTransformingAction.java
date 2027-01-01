@@ -51,8 +51,8 @@ public class FormatterTransformingAction implements IActionDelegate {
 
     @Override
     public void selectionChanged(final IAction action, final ISelection selection) {
-        if (selection instanceof IStructuredSelection structuredSelection
-            && structuredSelection.getFirstElement() instanceof IProject selectedProject) {
+        if (selection instanceof final IStructuredSelection structuredSelection
+            && structuredSelection.getFirstElement() instanceof final IProject selectedProject) {
             this.project = selectedProject;
         }
     }

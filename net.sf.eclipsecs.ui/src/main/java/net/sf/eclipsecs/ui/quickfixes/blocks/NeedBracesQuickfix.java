@@ -188,6 +188,7 @@ public class NeedBracesQuickfix extends AbstractASTResolution {
             block.statements().add(ASTNode.copySubtree(block.getAST(), body));
             return block;
         }
+
     }
 
 }

@@ -224,8 +224,7 @@ public final class CheckConfigurationWorkingCopy extends AbstractCheckConfigurat
      * Flags if the working copy changed compared to the original check configuration and needs to
      * be saved.
      *
-     * @return {@code true} if the working copy has changes over the original check
-     *         configuration
+     * @return {@code true} if the working copy has changes over the original check configuration
      */
     public boolean isDirty() {
         return !this.equals(sourceCheckConfiguration);

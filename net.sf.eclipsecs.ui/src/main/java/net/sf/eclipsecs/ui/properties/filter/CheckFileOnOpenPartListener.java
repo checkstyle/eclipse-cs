@@ -146,13 +146,15 @@ public class CheckFileOnOpenPartListener implements IPartListener2 {
     private IFile getEditorFile(IWorkbenchPartReference partRef) {
         IFile file = null;
         try {
-            if (partRef instanceof IEditorReference editorRef
-                && editorRef.getEditorInput() instanceof FileEditorInput input) {
+            if (partRef instanceof final IEditorReference editorRef
+                && editorRef.getEditorInput() instanceof final FileEditorInput input) {
                 file = input.getFile();
             }
         }
         catch (PartInitException exception) {
-            throw new RuntimeException(exception);
+            throw new RuntimeException(
+                "Failed to get editor input for part " + partRef.getPartName(),
+                exception);
         }
         return file;
     }
@@ -251,6 +253,7 @@ public class CheckFileOnOpenPartListener implements IPartListener2 {
 
             return Status.OK_STATUS;
         }
+
     }
 
 }

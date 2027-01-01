@@ -179,7 +179,7 @@ public class PackageFilterEditor implements FilterEditor {
 
         final List<String> result = new ArrayList<>();
         for (Object item : checked) {
-            if (item instanceof IResource resource) {
+            if (item instanceof final IResource resource) {
                 result.add(resource.getProjectRelativePath().toString());
             }
         }
@@ -314,6 +314,7 @@ public class PackageFilterEditor implements FilterEditor {
         public void inputChanged(Viewer viewer, Object oldInput, Object newInput) {
             // NOOP
         }
+
     }
 
     /**
@@ -511,6 +512,7 @@ public class PackageFilterEditor implements FilterEditor {
                 viewer.setGrayChecked(grayedChild, checked);
             }
         }
+
     }
 
 }

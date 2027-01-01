@@ -160,11 +160,11 @@ public final class CheckConfigurationConfigureDialogView extends Composite {
      */
     private void changeAvailableModuleSelection(Object selection) {
         String description = null;
-        if (selection instanceof RuleGroupMetadata group) {
+        if (selection instanceof final RuleGroupMetadata group) {
             description = group.getDescription();
             configuredModules.setCurrentGroup(group);
         }
-        else if (selection instanceof RuleMetadata rule) {
+        else if (selection instanceof final RuleMetadata rule) {
             description = rule.identity().description();
             configuredModules.setCurrentGroup(rule.identity().group());
         }

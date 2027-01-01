@@ -90,7 +90,9 @@ public final class ProjectConfigurationFactory {
             standardFileSet.getFileMatchPatterns().add(new FileMatchPattern(".*"));
         }
         catch (CheckstylePluginException exception) {
-            throw new RuntimeException(exception);
+            throw new RuntimeException(
+                "Failed to create default project configuration for project " + project.getName(),
+                exception);
         }
 
         final List<FileSet> fileSets = Arrays.asList(standardFileSet);

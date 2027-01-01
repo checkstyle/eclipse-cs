@@ -101,7 +101,7 @@ public final class ConfiguredModulesTable extends Composite {
         });
         tableViewer.addSelectionChangedListener(event -> {
             String description = null;
-            if (event.getStructuredSelection().getFirstElement() instanceof Module module) {
+            if (event.getStructuredSelection().getFirstElement() instanceof final Module module) {
                 final RuleMetadata meta = module.getMetaData();
                 if (meta != null) {
                     description = meta.identity().description();

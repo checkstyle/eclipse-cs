@@ -140,8 +140,8 @@ public final class AstQuickfixExecutor {
      */
     private static ICompilationUnit getCompilationUnit(IMarker marker) {
         ICompilationUnit compilationUnit = null;
-        if (marker.getResource() instanceof IFile file && file.isAccessible()
-            && JavaCore.create(file) instanceof ICompilationUnit element) {
+        if (marker.getResource() instanceof final IFile file && file.isAccessible()
+            && JavaCore.create(file) instanceof final ICompilationUnit element) {
             compilationUnit = element;
         }
         return compilationUnit;
@@ -177,7 +177,7 @@ public final class AstQuickfixExecutor {
         Optional<MarkerAnnotation> result = Optional.empty();
         final Iterator<Annotation> iter = annotationModel.getAnnotationIterator();
         while (iter.hasNext()) {
-            if (iter.next() instanceof MarkerAnnotation markerAnnotation) {
+            if (iter.next() instanceof final MarkerAnnotation markerAnnotation) {
                 if (markerAnnotation.getMarker().equals(marker)) {
                     result = Optional.of(markerAnnotation);
                     break;

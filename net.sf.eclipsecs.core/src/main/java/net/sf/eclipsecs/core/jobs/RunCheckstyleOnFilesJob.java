@@ -106,7 +106,9 @@ public class RunCheckstyleOnFilesJob extends AbstractCheckJob {
         }
         catch (CheckstylePluginException exception) {
             final Status status = new Status(IStatus.ERROR, CheckstylePlugin.PLUGIN_ID,
-                IStatus.ERROR, exception.getLocalizedMessage(), exception);
+                IStatus.ERROR,
+                "Failed to run Checkstyle on " + filesToCheck.size() + " selected files",
+                exception);
             throw new CoreException(status);
         }
         return Status.OK_STATUS;

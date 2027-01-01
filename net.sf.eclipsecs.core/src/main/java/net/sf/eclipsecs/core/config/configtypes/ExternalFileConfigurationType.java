@@ -91,7 +91,7 @@ public class ExternalFileConfigurationType extends AbstractConfigurationType {
         }
         catch (CheckstylePluginException exception) {
             CheckstyleLog.log(exception);
-            throw new IOException(exception);
+            throw new IOException("Failed to resolve location: " + location, exception);
         }
 
         return new File(location).toURI().toURL();

@@ -88,7 +88,7 @@ public class MultiPropertyResolver implements PropertyResolver, ContextAware {
             }
         }
         catch (CheckstyleException exception) {
-            throw new RuntimeException(exception);
+            throw new RuntimeException("Failed to resolve property value: " + value, exception);
         }
 
         return value;

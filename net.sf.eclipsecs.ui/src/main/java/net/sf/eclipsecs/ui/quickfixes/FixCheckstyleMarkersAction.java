@@ -56,7 +56,7 @@ public class FixCheckstyleMarkersAction implements IObjectActionDelegate {
 
     @Override
     public void run(IAction action) {
-        if (selection instanceof IStructuredSelection structuredSelection
+        if (selection instanceof final IStructuredSelection structuredSelection
             && structuredSelection.size() == 1) {
             final Object element = structuredSelection.getFirstElement();
             final IFile file = ((IAdaptable) element).getAdapter(IFile.class);

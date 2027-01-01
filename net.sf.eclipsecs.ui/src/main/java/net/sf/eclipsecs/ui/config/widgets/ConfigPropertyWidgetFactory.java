@@ -100,6 +100,7 @@ public final class ConfigPropertyWidgetFactory {
      *
      */
     public interface ConfigPropertyWidgetBuilder {
+
         /**
          * Creates a configuration property widget for the given property.
          *
@@ -110,6 +111,7 @@ public final class ConfigPropertyWidgetFactory {
          * @return the created widget
          */
         ConfigPropertyWidget create(Composite parent, ConfigProperty prop);
+
     }
 
 }

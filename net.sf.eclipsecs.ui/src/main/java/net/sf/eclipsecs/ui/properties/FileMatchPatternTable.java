@@ -79,7 +79,7 @@ public final class FileMatchPatternTable extends Composite {
             callbacks.updateMatchView().run();
         });
         patternViewer.addCheckStateListener(event -> {
-            if (event.getElement() instanceof FileMatchPattern pattern) {
+            if (event.getElement() instanceof final FileMatchPattern pattern) {
                 pattern.setIncludePattern(event.getChecked());
                 patternViewer.refresh();
                 callbacks.updateMatchView().run();
@@ -154,7 +154,7 @@ public final class FileMatchPatternTable extends Composite {
         @Override
         public String getColumnText(Object element, int columnIndex) {
             final String columnText;
-            if (element instanceof FileMatchPattern pattern) {
+            if (element instanceof final FileMatchPattern pattern) {
                 columnText = switch (columnIndex) {
                     case 0 -> new String();
                     case 1 -> pattern.getMatchPattern();
@@ -171,6 +171,7 @@ public final class FileMatchPatternTable extends Composite {
         public Image getColumnImage(Object element, int columnIndex) {
             return null;
         }
+
     }
 
     /**

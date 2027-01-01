@@ -102,7 +102,7 @@ public final class CheckConfigurationWorkingSetEditor extends Composite {
      */
     private boolean isDefaultConfig(CheckConfigurationWorkingCopy config) {
         boolean configDefault = false;
-        if (workingSet instanceof GlobalCheckConfigurationWorkingSet globalWorkingSet) {
+        if (workingSet instanceof final GlobalCheckConfigurationWorkingSet globalWorkingSet) {
             final CheckConfigurationWorkingCopy defaultConfig =
                 globalWorkingSet.getDefaultCheckConfig();
             configDefault = defaultConfig != null && defaultConfig.equals(config);

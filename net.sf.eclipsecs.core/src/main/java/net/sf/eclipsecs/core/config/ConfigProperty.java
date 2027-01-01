@@ -164,8 +164,7 @@ public class ConfigProperty implements Comparable<ConfigProperty> {
      * Sets if the property value is/contains a ${}-style property reference.
      *
      * @param propertyReference
-     *            {@code true} if the value is a property reference, {@code false}
-     *            otherwise
+     *            {@code true} if the value is a property reference, {@code false} otherwise
      */
     public void setPropertyReference(boolean propertyReference) {
         this.propertyReference = propertyReference;

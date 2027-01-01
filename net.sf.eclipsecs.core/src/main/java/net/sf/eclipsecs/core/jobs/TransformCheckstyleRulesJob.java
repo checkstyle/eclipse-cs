@@ -125,7 +125,9 @@ public class TransformCheckstyleRulesJob extends WorkspaceJob {
         }
         catch (CheckstyleException | CheckstylePluginException exception) {
             throw new CoreException(new Status(IStatus.ERROR, CheckstylePlugin.PLUGIN_ID,
-                IStatus.ERROR, exception.getMessage(), exception));
+                IStatus.ERROR,
+                "Failed to transform Checkstyle rules for project " + project.getName(),
+                exception));
         }
         return status;
     }

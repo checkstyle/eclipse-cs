@@ -196,10 +196,10 @@ public final class MarkerStatsMainView extends Composite {
      */
     private static void fillContextMenu(IMenuManager manager, Collection<Object> actions) {
         for (Object item : actions) {
-            if (item instanceof IContributionItem contrib) {
+            if (item instanceof final IContributionItem contrib) {
                 manager.add(contrib);
             }
-            else if (item instanceof IAction action) {
+            else if (item instanceof final IAction action) {
                 manager.add(action);
             }
         }
@@ -436,6 +436,7 @@ public final class MarkerStatsMainView extends Composite {
         protected TableViewer getTableViewer() {
             return tableViewer;
         }
+
     }
 
     /**
@@ -491,7 +492,8 @@ public final class MarkerStatsMainView extends Composite {
          */
         public Optional<T> getSelection() {
             Optional<T> selection = Optional.empty();
-            if (getTableViewer().getSelection() instanceof StructuredSelection structuredSelection
+            if (getTableViewer()
+                .getSelection() instanceof final StructuredSelection structuredSelection
                 && selectionClass.isInstance(structuredSelection.getFirstElement())) {
                 selection = Optional.of(selectionClass.cast(structuredSelection.getFirstElement()));
             }

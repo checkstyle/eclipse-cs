@@ -77,7 +77,8 @@ public class BuiltInFilePropertyResolver implements PropertyResolver {
                 value = URIUtil.toFile(fileUrl.toURI()).getAbsolutePath();
             }
             catch (IOException | URISyntaxException exception) {
-                throw new RuntimeException(exception.getMessage(), exception);
+                throw new RuntimeException("Failed to convert bundle URL to a file path: " + value,
+                    exception);
             }
         }
 

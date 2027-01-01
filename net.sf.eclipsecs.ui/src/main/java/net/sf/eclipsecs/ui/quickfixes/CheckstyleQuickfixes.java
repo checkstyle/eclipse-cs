@@ -131,6 +131,7 @@ public final class CheckstyleQuickfixes {
      * Initialization-on-demand-holder.
      */
     private static final class LazyHolder {
+
         /** The singleton instance. */
         static final CheckstyleQuickfixes INSTANCE = new CheckstyleQuickfixes();
 

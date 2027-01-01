@@ -73,7 +73,9 @@ public class AuditorJob extends AbstractCheckJob {
         }
         catch (CheckstylePluginException exception) {
             final Status status = new Status(IStatus.ERROR, CheckstylePlugin.PLUGIN_ID,
-                IStatus.ERROR, exception.getLocalizedMessage(), exception);
+                IStatus.ERROR,
+                "Failed to audit project " + project.getName(),
+                exception);
             throw new CoreException(status);
         }
         return Status.OK_STATUS;

@@ -211,6 +211,7 @@ public class RedundantModifierQuickfix extends AbstractASTResolution {
                 }
             }
         }
+
     }
 
 }

@@ -77,11 +77,11 @@ public class ArrayTypeStyleQuickfix extends AbstractASTResolution {
     }
 
     /**
-     * AST visitor that moves the array brackets of the flagged declaration to the
-     * Java style.
+     * AST visitor that moves the array brackets of the flagged declaration to the Java style.
      *
      */
     private final class ArrayTypeStyleQuickfixAstVisitor extends ASTVisitor {
+
         /** The marker start offset. */
         private final int markerStartOffset;
 
@@ -170,7 +170,7 @@ public class ArrayTypeStyleQuickfix extends AbstractASTResolution {
             }
 
             final ArrayType arrayType;
-            if (currentType instanceof ArrayType existingArray) {
+            if (currentType instanceof final ArrayType existingArray) {
                 final Type elementType =
                     (Type) ASTNode.copySubtree(ast, existingArray.getElementType());
                 arrayType = ast.newArrayType(elementType, 0);
@@ -251,8 +251,7 @@ public class ArrayTypeStyleQuickfix extends AbstractASTResolution {
         }
 
         /**
-         * Checks whether any of the given variable declarations uses C-style array
-         * brackets.
+         * Checks whether any of the given variable declarations uses C-style array brackets.
          *
          * @param fragments
          *            the variable declarations to check
@@ -270,6 +269,7 @@ public class ArrayTypeStyleQuickfix extends AbstractASTResolution {
             }
             return isCstyle;
         }
+
     }
 
 }

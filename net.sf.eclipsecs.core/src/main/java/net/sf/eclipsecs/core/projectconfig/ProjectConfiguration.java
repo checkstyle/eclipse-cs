@@ -66,8 +66,7 @@ public interface ProjectConfiguration {
     /**
      * Returns if the simple configuration should be used.
      *
-     * @return {@code true}, if this project uses the simple configuration, {@code false}
-     *         otherwise
+     * @return {@code true}, if this project uses the simple configuration, {@code false} otherwise
      */
     boolean isUseSimpleConfig();
 

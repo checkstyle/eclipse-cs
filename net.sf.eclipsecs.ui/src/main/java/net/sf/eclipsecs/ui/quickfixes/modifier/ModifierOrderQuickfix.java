@@ -88,7 +88,8 @@ public class ModifierOrderQuickfix extends AbstractASTResolution {
             @Override
             public int compare(ASTNode arg0, ASTNode arg1) {
                 int comp = 0;
-                if (arg0 instanceof Modifier modifier1 && arg1 instanceof Modifier modifier2) {
+                if (arg0 instanceof final Modifier modifier1
+                    && arg1 instanceof final Modifier modifier2) {
                     final int modifierIndex1 = MODIFIER_ORDER.indexOf(modifier1.getKeyword());
                     final int modifierIndex2 = MODIFIER_ORDER.indexOf(modifier2.getKeyword());
                     comp =
@@ -128,6 +129,7 @@ public class ModifierOrderQuickfix extends AbstractASTResolution {
      *
      */
     private static final class ModifierOrderQuickfixAstVisitor extends ASTVisitor {
+
         /** The marker start offset. */
         private final int markerStartOffset;
 
@@ -188,6 +190,7 @@ public class ModifierOrderQuickfix extends AbstractASTResolution {
             }
             return true;
         }
+
     }
 
 }

@@ -64,7 +64,9 @@ public abstract class AbstractCheckstyleTransformationClass {
             }
             catch (CheckstyleException exception) {
                 // shouldn't happen since we only use existing attribute names
-                throw new RuntimeException(exception);
+                throw new RuntimeException(
+                    "Failed to read attribute '" + att + "' of rule " + rule.getName(),
+                    exception);
             }
         }
     }
